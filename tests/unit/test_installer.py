@@ -26,6 +26,16 @@ def test_msix_versions_have_four_numbers_ending_in_zero(installer):
         installer.msix_version('dev')
 
 
+def test_pre_releases_get_numeric_windows_and_sorted_debian_versions(installer, monkeypatch):
+    assert installer.release_numbers('1.15.0rc1') == '1.15.0'
+    assert installer.release_numbers('1.14') == '1.14.0'
+    assert installer.debian_version('1.15.0rc1') == '1.15.0~rc1'
+    assert installer.debian_version('1.15.0') == '1.15.0'
+    monkeypatch.setattr(installer, 'app_version', lambda: '1.15.0rc1')
+    script = installer.inno_setup_script(Path('bundle'), Path('output'))
+    assert 'VersionInfoVersion=1.15.0\n' in script and 'AppVersion=1.15.0rc1\n' in script
+
+
 def test_msix_identity_from_partner_center_or_placeholders(installer):
     assert installer.msix_identity({}) == installer.MSIX_IDENTITY_DEFAULTS
     reserved = {
