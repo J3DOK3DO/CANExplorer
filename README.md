@@ -72,7 +72,7 @@
   bench tests with safety rails; OEM right-to-repair token providers for legitimate diagnostic access
 
 **Recording and replay**
-- ASC, BLF, CSV, candump LOG, PEAK TRC, SQLite, ASAM MF4 and gzip compressed text logs
+- ASC, BLF, CSV, candump LOG, PEAK TRC, SQLite, ASAM MF4, SavvyCAN CSV, comma.ai cabana CSV and gzip compressed text logs
 - Splitting into numbered files by size or time, and triggered recording with conditions such as
   `EngineData.EngineSpeed > 6000`, keeping the time before and after the event
 - Replay at 0.25× to 10× or as fast as possible, with pause and jumping to any position

@@ -63,7 +63,7 @@ uv tool install canexplorer-full      # or: pipx install canexplorer-full
 canexplorer
 ```
 
-This installs every command: `canexplorer`, `can-server`, `can-mcp`, `can-test` and `can-db-convert`, as well as
+This installs every command: `canexplorer`, `can-server`, `can-mcp`, `can-test`, `can-db-convert` and `can-db-compare`, as well as
 the interfaces CANExplorer adds to python-can. Optional features are extras, e.g.
 `uv tool install 'canexplorer-full[mqtt]'`. An MCP client can start the server without installing anything first:
 `uvx --from canexplorer-full can-mcp`.

@@ -4,8 +4,8 @@
 - [Test API](test-api.md): the Python API of test scripts.
 - [QML panel API](panel-api.md): the `panel` object of QML panels.
 - [Supported interfaces](interfaces.md): every CAN interface with its hardware, platforms, driver and CAN FD support.
-- [Command line](command-line.md): options and settings of `canexplorer`, `can-test`, `can-server` and the
-  `can-db-convert` converter.
+- [Command line](command-line.md): options and settings of `canexplorer`, `can-test`, `can-server`, the
+  `can-db-convert` converter and the `can-db-compare` comparison.
 - [File formats](file-formats.md): supported log files and databases and their details.
 - [Keyboard shortcuts](keyboard-shortcuts.md)
 - [Links](links.md): related documentation and specifications.
@@ -22,7 +22,7 @@ warning) in a 1.x release.
 | Simulation scripts | The names exported by `can_explorer.scripting` (its `__all__`), as documented in the [scripting API](scripting-api.md) |
 | Test scripts | The names exported by `can_explorer.testing` (its `__all__`), as documented in the [test API](test-api.md) |
 | QML panels | The `panel` object, as documented in the [panel API](panel-api.md) |
-| Command line | The commands `canexplorer`, `can-test`, `can-server` and `can-db-convert` with their documented options and exit codes |
+| Command line | The commands `canexplorer`, `can-test`, `can-server`, `can-db-convert` and `can-db-compare` with their documented options and exit codes |
 | Files | Workspaces (`.cxw`): files of 1.0 open in every 1.x version (they carry a format version; a newer file is refused with a message rather than misread). Test reports in JUnit XML |
 | Network | The `can-server` protocol: clients and servers of the same major version work together |
 | python-can | The interface name `canexplorer_remote` (class `RemoteBus`) and its channel syntax |

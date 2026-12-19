@@ -59,6 +59,7 @@ Changelog = "https://github.com/AKJ7/CANExplorer/blob/develop/CHANGELOG.md"
 [project.scripts]
 canexplorer = "can_explorer.__main__:main"
 can-db-convert = "can_explorer.db_convert:main"
+can-db-compare = "can_explorer.db_compare:main"
 can-test = "can_explorer.testing.cli:main"
 can-server = "can_server.__main__:main"
 can-mcp = "can_explorer.mcp.__main__:main"

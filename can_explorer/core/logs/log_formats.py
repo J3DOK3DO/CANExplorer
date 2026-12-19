@@ -1,7 +1,9 @@
 """Log file formats. Recording, export, replay and replaying on a bus all use this one list, so every format that
 can be recorded can be replayed and vice versa.
 
-The formats are python-can's, chosen by the file extension. MF4 needs the optional asammdf package
+The formats are python-can's, chosen by the file extension, plus SavvyCAN's native CSV and comma.ai's cabana CSV
+(core/logs/interchange.py): a `.csv` file with their header is read as them, and `.savvycan.csv` / `.cabana.csv`
+are written as them. MF4 needs the optional asammdf package
 (`uv sync --extra mf4`); the text formats can also be gzip compressed (e.g. `trace.asc.gz`).
 
 Plugins add formats with `PluginContext.add_log_format` (core/app/plugins.py): a display name, and optionally the
@@ -25,9 +27,12 @@ BUILTIN_FORMAT_NAMES: Dict[str, str] = {
     '.trc': 'PEAK trace',
     '.db': 'SQLite',
     '.mf4': 'ASAM MDF 4',
+    # Written by CANExplorer's own writers (core/logs/interchange.py); any .csv with their header is read as them
+    '.savvycan.csv': 'SavvyCAN CSV',
+    '.cabana.csv': 'comma cabana CSV',
 }
 # python-can compresses the text formats only (not BLF, SQLite or MF4, which compresses itself)
-BUILTIN_COMPRESSIBLE: Tuple[str, ...] = ('.asc', '.csv', '.log', '.trc')
+BUILTIN_COMPRESSIBLE: Tuple[str, ...] = ('.asc', '.csv', '.log', '.trc', '.savvycan.csv', '.cabana.csv')
 GZIP = '.gz'
 
 

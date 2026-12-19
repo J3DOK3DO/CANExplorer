@@ -51,7 +51,7 @@ the Snap, the archives and building with `uv`. Installed copies [update themselv
 
     ---
 
-    Record to ASC, BLF, CSV, LOG, TRC, SQLite and MF4 files, replay them with their original timing and compare
+    Record to ASC, BLF, CSV, LOG, TRC, SQLite, MF4, SavvyCAN and cabana CSV files, replay them with their original timing and compare
     two recordings.
 
     [:octicons-arrow-right-24: Recording and replay](user-guide/recording-and-replay.md)

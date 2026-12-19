@@ -114,6 +114,30 @@ can-mcp [--interface INTERFACE --channel CHANNEL] [--bitrate BITRATE] [--fd] [--
 | `--no-plugins` | Load no [plugin](../user-guide/plugins.md) |
 | `--plugins-only` | Load only these plugins (comma separated), enabled or not |
 
+## can-db-compare
+
+Compares two signal databases (any formats `can-db-convert` reads, also mixed); see
+[Comparing databases](../user-guide/signal-databases.md#comparing-databases).
+
+```text
+can-db-compare [-h] [--format {text,markdown,json}] [--comments] [--bus BUS] [--output OUTPUT] first second
+```
+
+| Argument | Description |
+|---|---|
+| `first`, `second` | The databases to compare, from the first to the second |
+| `--format` | Report as `text` (default), `markdown` or `json` |
+| `--comments` | Also compare message and signal comments |
+| `--bus` | Compare only this bus of databases describing several (ARXML cluster, KCD bus) |
+| `--output` | Write the report to this file and print only the summary |
+
+The exit status is 0 when the databases are equal, 1 when they differ and 2 on errors.
+
+```bash
+uv run can-db-compare vehicle_v1.dbc vehicle_v2.dbc
+uv run can-db-compare vehicle.dbc vehicle.arxml --format markdown --output review.md
+```
+
 ## can-db-convert
 
 Converts signal databases; the formats follow the file extensions.

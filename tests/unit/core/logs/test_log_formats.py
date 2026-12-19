@@ -6,6 +6,7 @@ import can
 import pytest
 
 from can_explorer.core.logs import log_formats
+from can_explorer.core.logs.canxl_logs import open_log_reader
 from can_explorer.core.bus.frames import Frame
 from can_explorer.core.logs.log_formats import LOG_FILE_SUFFIXES, file_filters, is_log_file, log_suffix
 from can_explorer.core.logs.playback import LogPlayer
@@ -70,7 +71,7 @@ async def test_record_then_replay(tmp_path, suffix):
 
     exported = tmp_path / f'export{suffix}'
     assert BusSession.export(list(replay.trace)[1:], exported) == 2
-    with can.LogReader(exported) as reader:
+    with open_log_reader(exported) as reader:  # The reader every log consumer in CANExplorer uses
         assert [key(msg) for msg in reader] == [key(msg) for msg in frames()[1:]]
 
     bus = BusSession(LiveSource(BusConfig('virtual', f'{channel}-out')))

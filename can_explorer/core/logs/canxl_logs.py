@@ -24,6 +24,7 @@ from can.io.canutils import CanutilsLogWriter
 
 from can_explorer.core.bus import canxl
 from can_explorer.core.bus.canxl import CanXlError, CanXlFrame, XlMessage
+from can_explorer.core.logs import interchange
 from can_explorer.core.logs.log_formats import GZIP, log_suffix
 from can_explorer.sys.log_handler import get_logger
 
@@ -121,8 +122,14 @@ class CandumpLogReader(CanutilsLogReader):
 def open_log_reader(path: Union[str, Path], canxl: bool = False):
     """A python-can reader for a log file: python-can's own, except for candump logs, which may hold CAN XL lines:
     with `canxl` read as XlMessages, else skipped and counted (see CandumpLogReader)."""
-    if log_suffix(path) in ('.log', '.log' + GZIP):
+    suffix = log_suffix(path)
+    if suffix in ('.log', '.log' + GZIP):
         return CandumpLogReader(str(path), as_messages=canxl)
+    if suffix.removesuffix(GZIP).endswith('.csv'):
+        # SavvyCAN and cabana CSV are recognised by their header, whatever the file is called
+        reader = interchange.reader_for_csv(path)
+        if reader is not None:
+            return reader
     return can.LogReader(str(path))
 
 
@@ -187,6 +194,9 @@ def open_log_writer(path: Union[str, Path]) -> can.Listener:
         from can_explorer.core.logs.sqlite_log import SqliteLogWriter
 
         return SkippingCanXl(SqliteLogWriter(str(path)), path)
+    interchange_writer = interchange.writer_for(path)
+    if interchange_writer is not None:
+        return SkippingCanXl(interchange_writer, path)
     return SkippingCanXl(can.Logger(str(path)), path)
 
 

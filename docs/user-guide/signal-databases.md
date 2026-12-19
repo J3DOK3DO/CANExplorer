@@ -86,6 +86,15 @@ The [database editor](database-editor.md) changes the messages, signals and node
 files (an opened ARXML is saved under a new name, see [Writing ARXML](#writing-arxml)). **Edit database** in the toolbar opens the database of the
 connection; saving it updates the decoding.
 
+## Comparing databases
+
+`can-db-compare FIRST SECOND` (see [Command line](../reference/command-line.md#can-db-compare)) compares two databases,
+also of different formats: the nodes and messages that only one of them has, and per message the changed length,
+CAN FD flag, cycle time and senders, the signals only one has, signals renamed in place (same bits, new name) and
+every changed signal property — start bit, length, byte order, signedness, factor, offset, range, unit, initial
+value, multiplexing and value table (and comments with `--comments`). Messages are paired by identifier, so a renamed
+message shows as renamed. The report is text, Markdown (for a review) or JSON.
+
 ## Converting databases
 
 **⋮ → Convert Signal Database…** (also on the welcome page) converts between the formats with ✓ in the table above. Choose the source

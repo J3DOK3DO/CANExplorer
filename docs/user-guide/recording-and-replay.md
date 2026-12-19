@@ -2,8 +2,8 @@
 
 ## Log file formats
 
-CANExplorer reads and writes the log formats of python-can, chosen by the file extension. Every format can be
-recorded and exported as well as replayed, also on a bus:
+CANExplorer reads and writes the log formats of python-can, chosen by the file extension, as well as the CSV logs
+of SavvyCAN and of comma.ai's cabana. Every format can be recorded and exported as well as replayed, also on a bus:
 
 | Extension | Format |
 |---|---|
@@ -14,7 +14,27 @@ recorded and exported as well as replayed, also on a bus:
 | `.trc` | PEAK trace |
 | `.db` | SQLite |
 | `.mf4` | ASAM MDF 4 (with the optional `mf4` extra, see [File formats](../reference/file-formats.md#log-files)) |
-| `.asc.gz`, `.csv.gz`, `.log.gz`, `.trc.gz` | The text formats, gzip compressed |
+| `.savvycan.csv` | SavvyCAN native CSV ("GVRET" CSV), with the bus, the direction and the CAN FD flags |
+| `.cabana.csv` | comma.ai cabana CSV (`time,addr,bus,data`), CAN FD up to 64 bytes, panda bus numbers |
+| `.asc.gz`, `.csv.gz`, `.log.gz`, `.trc.gz`, `.savvycan.csv.gz`, `.cabana.csv.gz` | The text formats, gzip compressed |
+
+### SavvyCAN and cabana CSV
+
+A `.csv` file is opened as whatever its header says, so a log saved by SavvyCAN (`Time Stamp,ID,Extended,Dir,…`) or
+exported from cabana (`time,addr,bus,data`) opens as it is, whatever it is called; any other CSV is read as
+python-can's. To write one of them, give the file the double extension `.savvycan.csv` or `.cabana.csv`.
+
+- **SavvyCAN CSV** keeps the timestamps (in microseconds), the bus number, Rx/Tx and the CAN FD, bit rate switch and
+  error state flags, rows of up to 64 bytes included, exactly as SavvyCAN writes them. Versions 1 and 2 are read;
+  SavvyCAN's log notes (`#` lines at the end) are skipped, FlexRay rows are left out.
+- **cabana CSV** is what cabana's *Export to CSV* writes from an openpilot route: the time in seconds, the identifier
+  (`0x`-prefixed or decimal), the panda bus and the data. Frames longer than 8 bytes are CAN FD; the format has no
+  extended or bit rate switch flags, so identifiers above 0x7FF are taken as extended and the bit rate switch as off.
+  Bus 128 + n is a frame the panda sent on bus n (read as transmitted), 192 + n a transmission the panda rejected,
+  which never reached the bus and is left out. Written frames get the same numbers.
+
+The bus number becomes the frame's channel; frames from channels such as `can1` or `PCAN_USBBUS1` are written with
+bus 1, other channel names with bus 0. Remote and error frames, which neither format holds, are left out.
 
 The file dialogs list each format; when no extension is typed, the one of the chosen format is added.
 

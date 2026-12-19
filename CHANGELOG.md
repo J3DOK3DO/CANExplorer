@@ -10,6 +10,16 @@ development stages are listed by date and commit, newest first.
 
 ### Added
 
+- **SavvyCAN and cabana CSV logs** (`core/logs/interchange.py`, adapted from SavvyCAN's FrameFileIO): a `.csv` file
+  with SavvyCAN's native header or cabana's `time,addr,bus,data` is read as such, whatever its name, and
+  `.savvycan.csv` / `.cabana.csv` (also gzip compressed) are recorded and exported in these formats. Both keep the bus
+  and CAN FD frames of up to 64 bytes, SavvyCAN CSV also the direction and the BRS/ESI flags; cabana's panda bus
+  numbers mark sent frames (128 + bus) and skip transmissions the panda rejected (192 + bus). python-can's own CSV
+  keeps neither the bus nor CAN FD.
+- **`can-db-compare`**, SavvyCAN's DBC comparator as a command (`core/databases/compare.py`): nodes, messages and
+  signals only in one database, messages and signals renamed, and every changed message and signal property, across
+  any database formats; text, Markdown or JSON report; exit code 0 equal, 1 different, 2 error.
+
 - **Diagnostic requests for plugins** (plugin API 1.1, `core/app/plugin_diagnostics.py`): `ctx.diagnostics.uds(request,
   response)` and `ctx.diagnostics.kwp(link)` give a plugin a UDS or KWP2000 client (ISO-TP, VW TP 2.0, K-Line,
   KW1281) over the user's active connection, never a bus of its own. The first request asks the user once; the
