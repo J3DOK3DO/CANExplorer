@@ -22,6 +22,7 @@ Its tabs:
 | **Reference signals** | The fields following a known value: a database signal, a CSV file (e.g. GPS) or OBD-II values |
 | **Markers** | The bits changing each time you mark that something happened |
 | **Related signals** | Fields carrying the same signal on several messages, grouped |
+| **Range state** | Fields whose value moves smoothly through a range (speeds, distances, temperatures), as SavvyCAN's Range State |
 | **Reaction** | Diff a baseline against an action to find what a control or an event changes on the bus |
 | **Console** | An interactive Python console over the captured frames, with the reverse-engineering primitives |
 
@@ -263,6 +264,32 @@ This labels unknowns cheaply: once one member of a group is identified (here, or
 form, or **Plot** it.
 
 ![Related signals: one signal found on three messages, one of them at twice the scale](../assets/screenshots/reverse-related.png)
+
+## Range state
+
+Physical quantities — a speed, a distance to the car ahead, a temperature, a steering angle — change a little from
+one frame to the next and sweep through a good part of their range over a drive. **Range state** (SavvyCAN's Range
+State window, with the same tests and thresholds) tries every field of the chosen lengths at every start bit, in
+Intel and Motorola order, unsigned and signed, and lists those that behave this way:
+
+- the field's values cover enough of its range (a 16-bit field moving between 3 and 9 is not listed);
+- big jumps between consecutive frames are rare, and so are sudden changes of slope (second differences).
+
+**Length** *to* sets the field lengths tried (8 to 16 bits by default, up to 32), **Step** the step of the start bit
+and the length (8 tries whole bytes only), and the two lists the byte orders and signedness. **Sensitivity** runs
+from 10 (lenient: also fields spanning little of their range and moving roughly) to 250 (strict: only wide, very
+smooth ones); start at 100 and raise it when too much is listed. Only the frames of an identifier's most common
+length are used, so a CAN FD identifier sending 64-byte frames is searched over all 512 bits.
+
+A smooth 16-bit value is also smooth as a 12-bit field inside it, shifted by a bit or two, or read as signed:
+SavvyCAN lists all of these. **Best field per bits** (on by default) lists one field per set of bits — the one with
+no constant bits, the longest, then the smoothest — and hides the others that overlap it in the same byte order;
+switch it off for SavvyCAN's full list. Two smooth values side by side in a frame cannot be told apart by this
+search alone: the best field may then span both, so check the found fields against the
+[bits](#bits) and a [reference signal](#reference-signals).
+
+**Selected identifier only** searches the identifier selected in the list, otherwise all identifiers (about half a
+second per identifier with 64-byte frames). **Use** loads a found field into the bit field form, **Plot** plots it.
 
 ## Capture reaction
 

@@ -561,6 +561,12 @@ assessments, reports, …) are described with their views in [Reverse engineerin
 | `canxl_read_log` | `path`, `vcid`, `sdt`, `limit`, `data_bytes` | The [CAN XL](can-xl.md) frames of a candump log or a SocketCAN pcap: counts, streams by VCID, priority and SDU type, and the frames |
 | `canxl_capture` | `channel`, `seconds`, `vcid`, `sdt`, `limit`, `save` | Listen on a Linux interface set up for CAN XL and summarise the frames as `canxl_read_log` does; `save` writes a `.log` or `.pcap` |
 
+### Log notes *(read-only)*
+
+| Tool | Main arguments | What it does |
+|---|---|---|
+| `log_notes` | `path` | The [log notes](recording-and-replay.md#log-notes) saved with a log (SavvyCAN's format): title, author, tags, system, setup, scenario, observations, markers, and the frame count and span when saved |
+
 ### Diagnostics *(diagnostics tier)*
 
 OBD-II tools default to `request="7DF"` (functional) and `response="7E8"`; UDS tools to `7E0`/`7E8`. For ISO-TP

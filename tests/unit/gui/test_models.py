@@ -107,6 +107,38 @@ def test_bookmarks(qapp):
     assert model.toggle_bookmarks(selection) == 2 and model.bookmarks == []  # All were bookmarked: removed
 
 
+def test_log_note_markers_bookmark_the_arriving_frames(qapp):
+    store = store_with([frame(i, timestamp=1.0 + i) for i in range(3)])  # 1.0, 2.0, 3.0
+    model = TraceModel(store, lambda: None)
+    model.rebuild()
+    changed = []
+    model.bookmarks_changed.connect(lambda: changed.append(True))
+    model.set_markers([(4.5, 'AC on'), (1.5, 'start'), (4.6, 'fan'), (9.0, 'end')])
+    assert [(index, note) for index, note, _ in model.bookmarks] == [(1, 'start')] and changed
+    assert model.pending_markers == 3
+    for i in range(3, 7):  # 4.0 .. 7.0
+        store.append(frame(i, timestamp=1.0 + i))
+    model.refresh()
+    assert [(index, note) for index, note, _ in model.bookmarks] == [(1, 'start'), (4, 'AC on; fan')]
+    assert cell(model, 4, 0, BOOKMARK_ROLE) is True and model.pending_markers == 1
+    model.set_filter(MessageFilter.parse('6'))  # Placed on frames the filter hides too
+    store.append(frame(7, timestamp=9.0))
+    model.refresh()
+    assert model.bookmarks[-1][:2] == (7, 'end') and model.pending_markers == 0
+    model.set_filter(MessageFilter())
+    store.clear()
+    model.refresh()
+    assert model.bookmarks == [] and model.pending_markers == 4  # A replay from the start places them again
+    store.append(frame(0, timestamp=1.5))
+    model.refresh()
+    assert model.bookmarks[0][1] == 'start'
+    store.clear()  # Cleared during the replay: the frames go on at 5.0 s
+    model.refresh()
+    store.append(frame(0, timestamp=5.0))
+    model.refresh()
+    assert model.bookmarks == [] and model.pending_markers == 1  # 'start', 'AC on' and 'fan' were before it
+
+
 def test_overview_model_highlights_changes(qapp):
     statistics = IdStatistics()
     model = OverviewModel(statistics)

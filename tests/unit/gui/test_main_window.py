@@ -675,7 +675,7 @@ async def test_trace_tools_and_record_dialog_render(window, qapp, tmp_path):
 
     import can
     from PyQt6 import sip
-    from PyQt6.QtCore import QObject, QPoint, Qt, QUrl
+    from PyQt6.QtCore import QMetaObject, QObject, QPoint, Qt, QUrl
     from PyQt6.QtQuick import QQuickWindow
     from PyQt6.QtTest import QTest
 
@@ -736,6 +736,18 @@ async def test_trace_tools_and_record_dialog_render(window, qapp, tmp_path):
     await settle(20)
     dialog.close()
     await settle()
+
+    # The log notes dialog: saving its fields sets the connection's notes
+    notes = next(
+        o for o in connection_view.findChildren(QObject) if o.metaObject().className().startswith('LogNotesDialog')
+    )
+    notes.open()
+    await settle(20)
+    title = next(item for item in _visual_items(view) if item.objectName() == 'logNotesTitle')
+    title.setProperty('text', 'Bench run')
+    QMetaObject.invokeMethod(notes, 'accept')
+    await settle()
+    assert connection.log_notes['title'] == 'Bench run' and connection.log_notes['has_notes']
     assert warnings == []
 
 

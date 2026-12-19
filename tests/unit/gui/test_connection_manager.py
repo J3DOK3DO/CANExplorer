@@ -395,6 +395,73 @@ async def test_trace_search_and_bookmarks(manager, tmp_path):
     assert tools.bookmark_count == 0
 
 
+async def test_log_notes_on_replay_and_export(manager, tmp_path):
+    from PyQt6.QtCore import QItemSelectionModel
+
+    from can_explorer.core.logs.log_notes import LogMarker, LogNotes, read_log_notes, sidecar_path, write_sidecar
+
+    path = tmp_path / 'drive.asc'
+    with can.Logger(path) as logger:
+        for i in range(20):
+            logger.on_message_received(
+                can.Message(arbitration_id=0x100 + i, is_extended_id=False, data=bytes([i]), timestamp=i * 0.1)
+            )
+    write_sidecar(path, LogNotes(title='Highway', tags=['radar'], markers=[LogMarker(500_000, 'ACC set')]))
+    manager.open_log_file(QUrl.fromLocalFile(str(path)), 'Raw', 0.0)
+    connection = manager.connections[0]
+    assert connection.log_notes['title'] == 'Highway' and connection.log_notes['tags'] == 'radar'
+    await wait_until(lambda: connection.session.trace.total == 20)
+    connection._refresh()
+    tools = connection.trace_tools
+    assert [(b['note'], b['id']) for b in tools.bookmarks] == [('ACC set', '105')]
+    assert connection.log_notes['pending_markers'] == 0
+
+    connection.set_log_notes({'observations': 'Lead car at 40 m', 'tags': 'radar, highway ', 'ignored': 'x'})
+    assert connection.log_notes['tags'] == 'radar, highway' and connection.log_notes['has_notes']
+    selection = QItemSelectionModel(connection.trace)
+    selection.select(
+        connection.trace.index(12, 0), QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows
+    )
+    tools.toggle_bookmarks(selection)
+    tools.set_note(12, 'cut-in')
+
+    message = connection.export_trace(QUrl.fromLocalFile(str(tmp_path / 'out.asc')), None)
+    assert message == 'Exported 20 frames to out.asc, notes in out.asc.notes.md'
+    notes = read_log_notes(tmp_path / 'out.asc')
+    assert (notes.title, notes.tags, notes.observations) == ('Highway', ['radar', 'highway'], 'Lead car at 40 m')
+    assert [(m.time_us, m.text) for m in notes.markers] == [(500_000, 'ACC set'), (1_200_000, 'cut-in')]
+    assert (notes.log_file, notes.frame_count, notes.unfiltered_count) == ('out.asc', 20, None)
+    assert notes.other_field('canexplorer').startswith('CANExplorer ')
+
+    selection.clear()
+    for row in (1, 2):  # Frames at 0.1 and 0.2 s: no bookmark in their span
+        selection.select(
+            connection.trace.index(row, 0),
+            QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows,
+        )
+    assert connection.export_trace(QUrl.fromLocalFile(str(tmp_path / 'part.savvycan.csv')), selection) == (
+        'Exported 2 frames to part.savvycan.csv with its notes'
+    )
+    part = read_log_notes(tmp_path / 'part.savvycan.csv')
+    assert part.markers == [] and (part.frame_count, part.unfiltered_count) == (2, 20)
+    assert not sidecar_path(tmp_path / 'part.savvycan.csv').exists()  # Inside SavvyCAN's own CSV
+
+
+async def test_export_without_notes_writes_none(manager, tmp_path):
+    path = tmp_path / 'plain.asc'
+    with can.Logger(path) as logger:
+        logger.on_message_received(can.Message(arbitration_id=1, is_extended_id=False, timestamp=1.0))
+    manager.open_log_file(QUrl.fromLocalFile(str(path)), 'Raw', 0.0)
+    connection = manager.connections[0]
+    assert not connection.log_notes['has_notes']
+    await wait_until(lambda: connection.session.trace.total == 1)
+    connection._refresh()
+    assert (
+        connection.export_trace(QUrl.fromLocalFile(str(tmp_path / 'out.asc')), None) == 'Exported 1 frames to out.asc'
+    )
+    assert not (tmp_path / 'out.asc.notes.md').exists()
+
+
 async def test_record_options_and_replay_from_row(manager, tmp_path):
     channel = f'gui-{uuid.uuid4().hex}'
     manager.add_connection({'name': 'Bus', 'interface': 'VirtualBus', 'channel': channel})

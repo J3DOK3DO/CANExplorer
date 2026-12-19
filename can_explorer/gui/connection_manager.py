@@ -4,6 +4,7 @@ import json
 import logging
 import math
 import time
+from array import array
 from collections import deque
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -42,6 +43,9 @@ from can_explorer.core.lin.ldf import LdfDecoder
 from can_explorer.core.lin.lin import DEFAULT_BAUDRATE, LIN_BAUDRATES, MAX_FRAME_ID
 from can_explorer.core.lin.lin_schedule import LinScheduler
 from can_explorer.core.protocols import DECODERS, PROTOCOL_DECODERS, create_protocol_decoder
+from can_explorer.__version__ import __version__
+from can_explorer.core.logs.log_notes import LogMarker, LogNotes, read_log_notes, seconds_to_us, with_saved_fields
+from can_explorer.core.logs.log_notes import write_log_notes
 from can_explorer.core.logs.recording import RecordingBlock, RecordingBlockError, Trigger, TriggeredRecorder
 from can_explorer.core.reverse.fields import BitField
 from can_explorer.core.bus.session import BusSession, SessionError, SessionState
@@ -152,6 +156,7 @@ class CanConnection(QObject):
     error_occurred = pyqtSignal(str)
     recording_event = pyqtSignal(str)  # Trigger events of a triggered recording
     cursor_changed = pyqtSignal()  # The time cursor shared by the views
+    log_notes_changed = pyqtSignal()
     alert_raised = pyqtSignal(str)  # A bus health alert fired
 
     def __init__(
@@ -223,6 +228,7 @@ class CanConnection(QObject):
         self._blocks: List[RecordingBlock] = []  # Recording blocks (measurement setup), saved in workspaces
         self._block_runs: Dict[int, int] = {}  # Index of a block -> its session recording, while it records
         self.origin: Dict[str, Any] = {}  # How the connection was created, for workspaces
+        self._log_notes = LogNotes()  # Notes of the replayed log, and what the user typed; saved with exports
         self._scheduler: Optional[LinScheduler] = None
         self._history: deque = deque(maxlen=HISTORY_SECONDS)
         self.health = BusHealth()  # Error frames, states and load over the last hour
@@ -866,15 +872,96 @@ class CanConnection(QObject):
 
     @pyqtSlot(QUrl, QObject, result=str)
     def export_trace(self, url: QUrl, selection_model: Optional[QObject]) -> str:
-        """Write the selected trace rows (all displayed rows without a selection) to a log file."""
-        frames = self._trace.selected_frames(selection_model)
+        """Write the selected trace rows (all displayed rows without a selection) to a log file, with the log notes
+        (SavvyCAN's format) when there are any: the typed fields, and the bookmarks in the exported span as markers."""
+        timestamps = array('d')
+
+        def frames():
+            for frame in self._trace.selected_frames(selection_model):
+                timestamps.append(frame.message.timestamp)
+                yield frame
+
         path = _local_path(url)
         try:
-            count = BusSession.export(frames, path)
+            count = BusSession.export(frames(), path)
         except SessionError as e:
             self.error_occurred.emit(str(e))
             return ''
-        return f'Exported {count} frames to {path.name}'
+        status = f'Exported {count} frames to {path.name}'
+        notes = self.export_notes(timestamps)
+        if notes is not None:
+            available = len(self.session.trace)
+            notes = with_saved_fields(
+                notes, path, timestamps, available if count < available else None, f'CANExplorer {__version__}'
+            )
+            try:
+                written = write_log_notes(path, notes)
+            except OSError as e:
+                self.error_occurred.emit(f'Exported the frames, but could not save the log notes: {e}')
+                return status
+            if written is not None:
+                status += f', notes in {written.name}' if written != path else ' with its notes'
+        return status
+
+    def export_notes(self, timestamps) -> Optional[LogNotes]:
+        """The notes to save with exported frames (their timestamps): the log notes with the bookmarks inside the
+        frames' span as markers; None when there are no typed fields and no such bookmark."""
+        notes = LogNotes(**{**self._log_notes.__dict__, 'markers': []})
+        if len(timestamps):
+            first, last = min(timestamps), max(timestamps)
+            for _, note, frame in self._trace.bookmarks:
+                if frame is not None and first <= frame.message.timestamp <= last:
+                    notes.add_marker(LogMarker(seconds_to_us(frame.message.timestamp), note))
+        if not notes.has_user_fields() and not notes.markers:
+            return None
+        database = self.database_file
+        if database and Path(database).name not in notes.dbc_files:
+            notes.dbc_files = notes.dbc_files + [Path(database).name]
+        return notes
+
+    # Log notes (SavvyCAN's format, see core/logs/log_notes.py)
+
+    NOTE_FIELDS = ('title', 'author', 'system', 'setup', 'scenario', 'observations')
+
+    @pyqtProperty('QVariantMap', notify=log_notes_changed)
+    def log_notes(self) -> Dict[str, Any]:
+        """The typed fields of the log notes (tags as one comma-separated text), the markers read from the replayed
+        log, and how many of them no frame has reached yet."""
+        notes = self._log_notes
+        result: Dict[str, Any] = {key: getattr(notes, key) for key in self.NOTE_FIELDS}
+        result['tags'] = ', '.join(notes.tags)
+        result['markers'] = [{'time': f'{marker.time:.6f}', 'text': marker.text} for marker in notes.markers]
+        result['pending_markers'] = self._trace.pending_markers
+        result['log_file'] = notes.log_file
+        result['saved'] = notes.saved.isoformat(sep=' ') if notes.saved is not None else ''
+        result['has_notes'] = not notes.is_empty()
+        return result
+
+    @pyqtSlot('QVariantMap')
+    def set_log_notes(self, fields: Dict[str, Any]) -> None:
+        """Change the typed fields (keys as in `log_notes`; others are ignored). Saved with the next export."""
+        notes = self._log_notes
+        for key in self.NOTE_FIELDS:
+            if key in fields:
+                setattr(notes, key, str(fields[key] or ''))
+        if 'tags' in fields:
+            notes.tags = [tag.strip() for tag in str(fields['tags'] or '').split(',') if tag.strip()]
+        self.log_notes_changed.emit()
+
+    def load_log_notes(self, path: str | Path) -> Optional[LogNotes]:
+        """Read the notes saved with a log (inside a SavvyCAN native CSV, else its .notes.md file); their markers
+        bookmark the replayed frames. Unreadable notes are logged and skipped."""
+        try:
+            notes = read_log_notes(path)
+        except (OSError, ValueError, UnicodeDecodeError) as e:
+            logger.warning(f'Could not read the log notes of {path}: {e}')
+            notes = None
+        if notes is None:
+            return None
+        self._log_notes = notes
+        self._trace.set_markers((marker.time, marker.text) for marker in notes.markers)
+        self.log_notes_changed.emit()
+        return notes
 
     @pyqtSlot(QUrl)
     def load_database(self, url: QUrl):
@@ -1857,6 +1944,7 @@ class ConnectionManager(QObject):
         connection = self._add(path.name, FileSource(path, speed=speed), protocol)
         connection.origin = {'kind': 'replay', 'path': str(path), 'protocol': protocol, 'speed': speed}
         self._app_state.add_recent_log_file(str(path), protocol, speed)
+        connection.load_log_notes(path)
         connection.open()
 
     @pyqtSlot(int)

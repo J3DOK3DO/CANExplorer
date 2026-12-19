@@ -210,6 +210,7 @@ async def test_tools_registered_read_only():
             'flexray_decode',
             'canxl_read_log',
             'canxl_capture',
+            'log_notes',
             'xcp_list_variables',
         }
         | SECURITY_ANALYSIS

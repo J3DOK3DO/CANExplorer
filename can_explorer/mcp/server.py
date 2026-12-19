@@ -38,6 +38,7 @@ to pin down meaning; promote_to_dbc to write found or hand-specified fields to a
 DBC/ARXML/KCD/SYM/DBF. FlexRay is read from files: flexray_load_cluster (FIBEX/ARXML), then flexray_read_log,
 flexray_analyze_log and flexray_decode on pcap, BLF or ASC logs. CAN XL frames are read with canxl_read_log
 (candump logs, pcap) or canxl_capture (a SocketCAN interface set up for CAN XL), beside the connected bus.
+log_notes reads the notes saved with a log file (SavvyCAN's format: purpose, setup, observations, markers).
 The resources can://status, can://identifiers, can://frames and can://database mirror this
 as readable data; the prompts guide the common workflows. Identifiers are hex strings such as "1A0".
 
@@ -405,6 +406,17 @@ def build_mcp(service: CanService) -> MCPServer:  # noqa: C901 - a flat list of 
         path: str, slot: Optional[int] = None, channel: Optional[str] = None, limit: int = 50, decode: bool = True
     ) -> Dict[str, Any]:
         return service.flexray_read_log(path, slot, channel, limit, decode)
+
+    @mcp.tool(
+        name='log_notes',
+        title='Log notes',
+        description="The notes saved with a log file in SavvyCAN's format (by SavvyCAN or CANExplorer): title, "
+        "author, tags, system, setup, scenario, observations, the marked moments (seconds on the frames' clock), "
+        'and the frame count and span when saved. Read from inside a SavvyCAN CSV log, else from <log>.notes.md. '
+        'Passive — reads only.',
+    )
+    async def log_notes(path: str) -> Dict[str, Any]:
+        return service.log_notes(path)
 
     @mcp.tool(
         name='canxl_read_log',

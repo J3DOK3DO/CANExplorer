@@ -230,6 +230,12 @@ ColumnLayout {
                 onClicked: exportDialog.open()
             }
             Button {
+                text: root.connection.log_notes.has_notes ? qsTr("● Notes…") : qsTr("Notes…")
+                ToolTip.visible: hovered
+                ToolTip.text: qsTr("Log notes (SavvyCAN's format): saved with the next export, read from a replayed log")
+                onClicked: logNotesDialog.open()
+            }
+            Button {
                 text: root.connection.database_file ? qsTr("Unload database") : qsTr("Load database…")
                 onClicked: root.connection.database_file ? root.connection.unload_database() : databaseDialog.open()
             }
@@ -686,6 +692,11 @@ ColumnLayout {
 
     MqttDialog {
         id: mqttDialog
+        connection: root.connection
+    }
+
+    LogNotesDialog {
+        id: logNotesDialog
         connection: root.connection
     }
 

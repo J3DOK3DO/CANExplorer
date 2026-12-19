@@ -16,6 +16,16 @@ development stages are listed by date and commit, newest first.
   and CAN FD frames of up to 64 bytes, SavvyCAN CSV also the direction and the BRS/ESI flags; cabana's panda bus
   numbers mark sent frames (128 + bus) and skip transmissions the panda rejected (192 + bus). python-can's own CSV
   keeps neither the bus nor CAN FD.
+- **Range state** (reverse engineering, `core/reverse/range_state.py`, SavvyCAN's Range State window): every field
+  of the chosen lengths, byte orders and signedness whose value sweeps a good part of its range smoothly (speeds,
+  distances, temperatures), with SavvyCAN's tests and sensitivity thresholds, also over 64-byte CAN FD frames.
+  *Best field per bits* (on by default) lists one field per set of overlapping bits instead of every shifted copy.
+  A new tab of the Reverse view, and the MCP tool `range_signals`.
+- **Log notes** (`core/logs/log_notes.py`, SavvyCAN's LogNotes format): title, author, tags, system, setup,
+  scenario, observations and time markers, saved with a log by **Export…** (inside a `.savvycan.csv`, else in a
+  `<log>.notes.md` file) and edited with **Notes…** in the trace toolbar. Bookmarks in the exported span become
+  markers; a replayed log's markers become bookmarks as its frames arrive. SavvyCAN's own notes are read and written
+  the same way, so both tools share them. MCP tool `log_notes` reads them.
 - **`can-db-compare`**, SavvyCAN's DBC comparator as a command (`core/databases/compare.py`): nodes, messages and
   signals only in one database, messages and signals renamed, and every changed message and signal property, across
   any database formats; text, Markdown or JSON report; exit code 0 equal, 1 different, 2 error.

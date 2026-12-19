@@ -55,6 +55,8 @@ ALIGN_LEFT = Qt.AlignmentFlag.AlignLeft
 ALIGN_RIGHT = Qt.AlignmentFlag.AlignRight
 ALIGN_CENTER = Qt.AlignmentFlag.AlignHCenter
 
+MARKER_TOLERANCE = 0.001  # Seconds a log note marker may be before the first frame in the trace
+
 
 def _parse_hex_color(color: str) -> Tuple[int, int, int]:
     """'#rrggbb' (or '#rgb') to an (r, g, b) tuple; mid-grey on anything unparseable."""
@@ -387,6 +389,11 @@ class TraceModel(FrameTableModel):
         self._scanned = 0  # With a filter: frames before this absolute index were checked
         self._bookmarks: Dict[int, str] = {}  # Absolute index -> note
         self._sorted_bookmarks: List[int] = []
+        # Markers of a replayed log's notes: (time, text) by time, bookmarked on the first frame at or after their
+        # time as the frames arrive. Frames before _marker_scanned were placed; markers before _next_marker too.
+        self._markers: List[Tuple[float, str]] = []
+        self._next_marker = 0
+        self._marker_scanned = 0
         self._time_format = DEFAULT_TIME_FORMAT
         self._expanded: Dict[int, int] = {}  # Absolute index of an expanded frame -> its child rows
         self._map: Optional[ExpansionMap] = None  # Rebuilt when needed
@@ -734,7 +741,9 @@ class TraceModel(FrameTableModel):
             self._expanded.clear()
             self._bookmarks.clear()
             self._sorted_bookmarks = []
+            self._next_marker = self._marker_scanned = 0  # A replay of the log places its markers again
             self.bookmarks_changed.emit()
+        self._place_markers(emit=False)
         self.endResetModel()
 
     def refresh(self) -> None:
@@ -744,6 +753,7 @@ class TraceModel(FrameTableModel):
         if total < self._scanned or (self._indices is None and total < self._first + self._count):
             self.rebuild()  # The store was cleared
             return
+        self._place_markers()  # Before the new rows exist, so their bookmark role is right from the start
         if self._indices is None:
             dropped = min(max(0, first - self._first), self._count)
             if dropped:
@@ -862,6 +872,66 @@ class TraceModel(FrameTableModel):
     def bookmarks(self) -> List[Tuple[int, str, Optional[Frame]]]:
         """(absolute index, note, frame or None when no longer in the store), oldest first."""
         return [(index, self._bookmarks[index], self._store.get(index)) for index in sorted(self._bookmarks)]
+
+    # Markers of log notes
+
+    def set_markers(self, markers: Iterable[Tuple[float, str]]) -> None:
+        """Bookmark the first frame at or after each marker's time (seconds on the frames' clock) with its text,
+        for the frames in the trace and those still to come; again after the trace is cleared. Markers reaching the
+        same frame share its bookmark; markers before the first frame in the trace are skipped."""
+        self._markers = sorted(markers, key=lambda marker: marker[0])
+        self._next_marker = 0
+        self._marker_scanned = 0
+        self._place_markers()
+
+    @property
+    def pending_markers(self) -> int:
+        """Markers no frame has reached yet."""
+        return len(self._markers) - self._next_marker
+
+    def _place_markers(self, emit: bool = True) -> None:
+        store = self._store
+        total = store.total
+        if self._next_marker >= len(self._markers):
+            self._marker_scanned = total
+            return
+        low = max(self._marker_scanned, store.first)
+        placed: List[int] = []
+        while self._next_marker < len(self._markers) and low < total:
+            time, text = self._markers[self._next_marker]
+            absolute = self._first_at_or_after(low, total, time)
+            if absolute >= total:
+                break
+            self._next_marker += 1
+            if self._store.get(absolute - 1) is None and self._store.get(absolute).message.timestamp - time > (
+                MARKER_TOLERANCE
+            ):
+                continue  # Before the first frame in the trace (e.g. cleared during the replay): not in it
+            if absolute in self._bookmarks and self._bookmarks[absolute]:
+                self._bookmarks[absolute] = '; '.join(part for part in (self._bookmarks[absolute], text) if part)
+            else:
+                self._bookmarks[absolute] = text
+            placed.append(absolute)
+            low = absolute  # The next marker may share this frame
+        self._marker_scanned = total
+        if placed:
+            if emit:
+                self._bookmarks_changed(placed)
+            else:
+                self._sorted_bookmarks = sorted(self._bookmarks)
+                self.bookmarks_changed.emit()
+
+    def _first_at_or_after(self, low: int, high: int, time: float) -> int:
+        """The first absolute index in [low, high) whose frame is at or after `time` (frames in time order, as a
+        replay adds them; frames no longer in the store count as early); `high` when there is none."""
+        while low < high:
+            middle = (low + high) // 2
+            frame = self._store.get(middle)
+            if frame is None or frame.message.timestamp < time:
+                low = middle + 1
+            else:
+                high = middle
+        return low
 
 
 class OverviewModel(FrameTableModel):

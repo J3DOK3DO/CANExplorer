@@ -664,6 +664,40 @@ class CanService:
             'specifications are not public). Payloads are named by SDU type, not decoded.',
         }
 
+    def log_notes(self, path: str) -> Dict[str, Any]:
+        """The notes saved with a log in SavvyCAN's format: inside a SavvyCAN native CSV log, else in the
+        `<log>.notes.md` file next to it."""
+        from can_explorer.core.logs.log_notes import read_log_notes, sidecar_path
+
+        target = Path(path).expanduser()
+        if not target.is_file() and not sidecar_path(target).is_file():
+            raise ValueError(f'No such log file: {path}')
+        notes = read_log_notes(target)
+        if notes is None:
+            return {'found': False, 'path': str(target)}
+        span = notes.span_us
+        return {
+            'found': True,
+            'path': str(target),
+            'title': notes.title,
+            'author': notes.author,
+            'tags': notes.tags,
+            'system': notes.system,
+            'setup': notes.setup,
+            'scenario': notes.scenario,
+            'observations': notes.observations,
+            'markers': [{'time': round(marker.time, 6), 'text': marker.text} for marker in notes.markers],
+            'saved': notes.saved.isoformat() if notes.saved is not None else None,
+            'log_file': notes.log_file,
+            'frames': notes.frame_count,
+            'unfiltered_frames': notes.unfiltered_count,
+            'span': [span[0] / 1e6, span[1] / 1e6] if span is not None else None,
+            'buses': notes.buses,
+            'dbc_files': notes.dbc_files,
+            'other_fields': dict(notes.other_fields),
+            'other_sections': dict(notes.other_sections),
+        }
+
     def canxl_read_log(
         self, path: str, vcid: Optional[int] = None, sdt: Optional[str] = None, limit: int = 50, data_bytes: int = 64
     ) -> Dict[str, Any]:

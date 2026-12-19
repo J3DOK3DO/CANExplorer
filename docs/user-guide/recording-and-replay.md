@@ -26,7 +26,8 @@ python-can's. To write one of them, give the file the double extension `.savvyca
 
 - **SavvyCAN CSV** keeps the timestamps (in microseconds), the bus number, Rx/Tx and the CAN FD, bit rate switch and
   error state flags, rows of up to 64 bytes included, exactly as SavvyCAN writes them. Versions 1 and 2 are read;
-  SavvyCAN's log notes (`#` lines at the end) are skipped, FlexRay rows are left out.
+  SavvyCAN's [log notes](#log-notes) (`#` lines at the end) are read as notes, not frames; FlexRay rows are left
+  out.
 - **cabana CSV** is what cabana's *Export to CSV* writes from an openpilot route: the time in seconds, the identifier
   (`0x`-prefixed or decimal), the panda bus and the data. Frames longer than 8 bytes are CAN FD; the format has no
   extended or bit rate switch flags, so identifiers above 0x7FF are taken as extended and the bit rate switch as off.
@@ -154,7 +155,49 @@ stops with a notification.
 ## Export
 
 **Export…** saves frames of the trace to a log file: the selected rows, or all rows currently displayed (which
-honours the filter) when nothing is selected.
+honours the filter) when nothing is selected. When the connection has [log notes](#log-notes), they are saved with
+the exported file.
+
+## Log notes
+
+A log is only useful later if you know what it holds: which car, how the logger was connected, what was done during
+the drive and when. **Notes…** in the trace toolbar keeps this with the log, in SavvyCAN's log notes format, so
+SavvyCAN and CANExplorer read each other's notes:
+
+- **Title**, **Author** and **Tags** (comma-separated), and the texts **System** (vehicle or system under test),
+  **Setup** (how the logger was connected), **Scenario** (steps or flows the log should capture) and
+  **Observations** (what was seen, known issues).
+- **Markers**: the moments marked in the log. On export, the [bookmarks](trace-and-overview.md#bookmarks) of the trace that
+  fall within the exported frames' time span become markers, with their notes as text.
+
+The notes are saved with the next **Export…**, when they have a typed field or a marker: inside the file for a
+SavvyCAN CSV log (`.savvycan.csv`, as `#` lines after the last frame, exactly as SavvyCAN writes them), otherwise in
+a file next to the log named after it with `.notes.md` added (`drive.blf.notes.md`). Saving also fills in the time,
+the file name, the frame count (with *filtered from* when only part of the trace was exported), the time span, the
+loaded database and CANExplorer's version. The file is Markdown, readable in any editor:
+
+```markdown
+# SavvyCAN log notes v1
+title: Highway ACC run
+tags: radar, highway
+frames: 182340
+span: 0.000000 s to 912.400000 s
+
+## System
+Test car, bus 1 tapped at the radar connector
+
+## Markers
+- 120.400000 s: ACC set at 100 km/h
+- 341.050000 s: cut-in from the right
+```
+
+When a log is replayed, its notes are read (from inside a SavvyCAN CSV, else from its `.notes.md` file) and shown in
+the dialog, and each marker bookmarks the first replayed frame at or after its time, with the marker's text as the
+bookmark's note. Seeking back in the replay, or opening the log again, places them again; markers from before the
+first frame in the trace (after **Clear** during a replay) are skipped. A note file is never deleted: exporting
+without notes leaves an older note file as it is.
+
+Agents read the notes of a log with the MCP tool [`log_notes`](mcp.md#log-notes-read-only).
 
 ## Logs in scripts
 

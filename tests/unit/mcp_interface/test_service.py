@@ -1240,6 +1240,21 @@ def test_canxl_logs_are_summarised(channel, tmp_path):
         svc.canxl_read_log(str(tmp_path / 'trace.blf'))
 
 
+def test_log_notes_of_a_log(channel, tmp_path):
+    from can_explorer.core.logs.log_notes import LogMarker, LogNotes, write_sidecar
+
+    svc = service_unstarted(channel)
+    log = tmp_path / 'drive.blf'
+    log.write_bytes(b'')
+    assert svc.log_notes(str(log)) == {'found': False, 'path': str(log)}
+    write_sidecar(log, LogNotes(title='Highway', tags=['radar'], markers=[LogMarker(1_500_000, 'ACC set')]))
+    notes = svc.log_notes(str(log))
+    assert notes['found'] and notes['title'] == 'Highway' and notes['tags'] == ['radar']
+    assert notes['markers'] == [{'time': 1.5, 'text': 'ACC set'}] and notes['span'] is None
+    with pytest.raises(ValueError, match='No such log'):
+        svc.log_notes(str(tmp_path / 'missing.asc'))
+
+
 async def test_canxl_capture_and_send_need_a_canxl_interface(channel):
     svc = service_unstarted(channel, allow_send=True)
     result = await svc.canxl_capture('no-such-if0', seconds=0.1)

@@ -1615,206 +1615,221 @@ B：%3</translation>
         </message>
         <message>
             <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="233" />
+            <source>● Notes…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="233" />
+            <source>Notes…</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="235" />
+            <source>Log notes (SavvyCAN's format): saved with the next export, read from a replayed log</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="239" />
             <source>Unload database</source>
             <translation>データベースをアンロード</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="233" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="239" />
             <source>Load database…</source>
             <translation>データベースを読み込み…</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="238" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="244" />
             <source>Edit database</source>
             <translation>データベースを編集</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="240" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="246" />
             <source>Open the database in the editor; saving it updates the decoding</source>
             <translation>データベースをエディターで開きます。保存すると解読に反映されます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="246" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="252" />
             <source>All buses</source>
             <translation>すべてのバス</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="250" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="256" />
             <source>The database describes several buses; decode with the messages of this one</source>
             <translation>このデータベースは複数のバスを記述しています。このバスのメッセージで解読します</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="257" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="263" />
             <source>E2E: %1 of %2 checked</source>
             <translation>E2E: %2 件中 %1 件を検査</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="260" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="266" />
             <source>AUTOSAR E2E protections from the database; the trace shows the CRC check of each frame:</source>
             <translation>データベースの AUTOSAR E2E 保護。トレースに各フレームの CRC 検査結果が表示されます:</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="262" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="268" />
             <source>not checked</source>
             <translation>未検査</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="275" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="281" />
             <source>%1 ok, %2 MAC errors, %3 freshness errors, %4 sent</source>
             <translation>正常 %1、MAC エラー %2、フレッシュネス エラー %3、送信 %4</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="279" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="285" />
             <source>SecOC: %1 of %2 checked</source>
             <translation>SecOC: %2 件中 %1 件を検証</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="280" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="286" />
             <source>%1 failed</source>
             <translation>%1 件失敗</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="283" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="289" />
             <source>AUTOSAR SecOC secured PDUs from the database; the trace shows the MAC and freshness check of each frame. Keys come from the Security Manager:</source>
             <translation>データベースの AUTOSAR SecOC 保護 PDU。トレースに各フレームの MAC とフレッシュネスの検証結果を表示します。鍵はセキュリティ マネージャーから取得します:</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="285" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="291" />
             <source>key %1</source>
             <translation>鍵 %1</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="293" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="299" />
             <source>Auto-scroll</source>
             <translation>自動スクロール</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="302" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="308" />
             <source>Colours…</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="304" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="310" />
             <source>Colour rules: tint the rows matching a condition, e.g. UDS negative responses in red</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="310" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="316" />
             <source>Fade changes</source>
             <translation>変化をフェード</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="314" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="320" />
             <source>Changed bytes glow and cool over a second, so you can watch which bytes are active</source>
             <translation>変化したバイトが点灯し、1秒かけて消えていくので、どのバイトがアクティブか確認できます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="318" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="324" />
             <source>Clear baseline</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="318" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="324" />
             <source>Set baseline</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="321" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="327" />
             <source>Identifiers first seen after the baseline get a NEW badge: set it, press the button in the car, see what is new</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="328" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="334" />
             <source>Missing messages</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="332" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="338" />
             <source>Show the cyclic messages of the database that were never seen, as missing</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="341" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="347" />
             <source>⌖ %1</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="344" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="350" />
             <source>The time cursor shared by the views; click to show it in the trace</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="356" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="362" />
             <source>● REC</source>
             <translation>● REC</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="371" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="377" />
             <source>%1 frames</source>
             <translation>%1 フレーム</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="387" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="393" />
             <source>Fault injection is active: the frames this connection sends are being changed</source>
             <translation>フォールトインジェクションが有効です: この接続が送信するフレームは変更されています</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="704" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="715" />
             <source>Alert: %1</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="720" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="731" />
             <source>Show / hide signals</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="724" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="735" />
             <source>Pin frame rate to the dashboard</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="729" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="740" />
             <source>Pinned %1 to the dashboard</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="733" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="744" />
             <source>Copy selected rows	Ctrl+C</source>
             <translation>選択した行をコピー	Ctrl+C</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="737" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="748" />
             <source>Select all	Ctrl+A</source>
             <translation>すべて選択	Ctrl+A</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="748" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="759" />
             <source>Bookmark / remove bookmark	Ctrl+B</source>
             <translation>ブックマークの追加/削除	Ctrl+B</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="756" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="767" />
             <source>Collapse all signals</source>
             <translation type="unfinished" />
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="766" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="777" />
             <source>Replay from here</source>
             <translation>ここから再生</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="770" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="781" />
             <source>Find…	Ctrl+F</source>
             <translation>検索…	Ctrl+F</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="828" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="839" />
             <source>Export trace</source>
             <translation>トレースをエクスポート</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="841" />
+            <location filename="../../gui/qt/CanExplorer/ConnectionView.qml" line="852" />
             <source>Load signal database</source>
             <translation>信号データベースを読み込み</translation>
         </message>
@@ -6168,6 +6183,94 @@ B：%3</translation>
         </message>
     </context>
     <context>
+        <name>LogNotesDialog</name>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="14" />
+            <source>System</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="14" />
+            <source>Vehicle or system under test</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="15" />
+            <source>Setup</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="15" />
+            <source>How the logger was connected</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="16" />
+            <source>Scenario</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="16" />
+            <source>Steps or flows the log should capture</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="17" />
+            <source>Observations</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="17" />
+            <source>What was seen, known issues</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="20" />
+            <source>Log notes</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="54" />
+            <source>Read from %1%2.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="54" />
+            <source>, saved %1</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="55" />
+            <source>Saved with the next export of the trace, as SavvyCAN log notes: inside a SavvyCAN CSV log, else in a .notes.md file next to the log. Bookmarks in the exported span become markers.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="67" />
+            <source>Title</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="69" />
+            <source>Author</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="71" />
+            <source>Tags</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="75" />
+            <source>Comma-separated, e.g. highway, radar, ACC</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/LogNotesDialog.qml" line="101" />
+            <source>Markers of the log (%1 not reached yet by the replay)</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>McpServerDialog</name>
         <message>
             <location filename="../../gui/qt/CanExplorer/McpServerDialog.qml" line="12" />
@@ -7368,24 +7471,6 @@ B：%3</translation>
         </message>
     </context>
     <context>
-        <name>PluginViewPage</name>
-        <message>
-            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="44" />
-            <source>the view could not be created</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="54" />
-            <source>The view “%1” of plugin %2 could not be loaded</source>
-            <translation type="unfinished" />
-        </message>
-        <message>
-            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="68" />
-            <source>Plugins…</source>
-            <translation type="unfinished" />
-        </message>
-    </context>
-    <context>
         <name>PluginsDialog</name>
         <message>
             <location filename="../../gui/qt/CanExplorer/PluginsDialog.qml" line="11" />
@@ -7540,6 +7625,24 @@ B：%3</translation>
         <message>
             <location filename="../../gui/qt/CanExplorer/PluginsDialog.qml" line="238" />
             <source>Plugin API %1 · Writing a plugin: see the Help (F1) → Plugins</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
+        <name>PluginViewPage</name>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="44" />
+            <source>the view could not be created</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="54" />
+            <source>The view “%1” of plugin %2 could not be loaded</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/PluginViewPage.qml" line="68" />
+            <source>Plugins…</source>
             <translation type="unfinished" />
         </message>
     </context>
@@ -8516,6 +8619,149 @@ B：%3</translation>
         </message>
     </context>
     <context>
+        <name>ReverseRangeStatePanel</name>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="23" />
+            <source>Length</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="32" />
+            <source>Shortest field to try, in bits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="34" />
+            <source>to</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="43" />
+            <source>Longest field to try, in bits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="45" />
+            <source>Step</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="54" />
+            <source>Step of the start bit and of the length (SavvyCAN's granularity); 8 tries whole bytes only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="58" />
+            <source>Intel and Motorola</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="58" />
+            <source>Intel</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="58" />
+            <source>Motorola</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="63" />
+            <source>Unsigned and signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="63" />
+            <source>Unsigned</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="63" />
+            <source>Signed</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="73" />
+            <source>Sensitivity</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="82" />
+            <source>Low: also fields spanning little of their range and moving roughly; high: only wide, very smooth ones</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="91" />
+            <source>Selected identifier only</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="96" />
+            <source>Best field per bits</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="99" />
+            <source>Hide shifted and shorter copies of a field already listed (SavvyCAN lists them all)</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="102" />
+            <source>Find range signals</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="120" />
+            <source>Tries every field of the chosen lengths and lists those whose value moves smoothly through a good part of its range: speeds, distances, temperatures, positions. Drive or move what you are looking for while recording, then search.</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="130" />
+            <source>ID</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="131" />
+            <source>Field</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="132" />
+            <source>Order</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="133" />
+            <source>Sign</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="134" />
+            <source>Raw range</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="135" />
+            <source>Jumps</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="136" />
+            <source>Roughness</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="137" />
+            <source>Frames</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseRangeStatePanel.qml" line="139" />
+            <source>Fields whose value moves smoothly through a range are listed here, longest first. Plot one to see it, or use it to label it in the database.</source>
+            <translation type="unfinished" />
+        </message>
+    </context>
+    <context>
         <name>ReverseReactionPanel</name>
         <message>
             <location filename="../../gui/qt/CanExplorer/ReverseReactionPanel.qml" line="38" />
@@ -8969,256 +9215,261 @@ B：%3</translation>
         </message>
         <message>
             <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="144" />
+            <source>Range state</source>
+            <translation type="unfinished" />
+        </message>
+        <message>
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="145" />
             <source>Reaction</source>
             <translation>反応</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="145" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="146" />
             <source>Console</source>
             <translation>コンソール</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="166" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="167" />
             <source>Notch again</source>
             <translation>再ノッチ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="166" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="167" />
             <source>Notch</source>
             <translation>ノッチ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="169" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="170" />
             <source>Hide every bit that changed so far; bits that change afterwards, e.g. when you press a button, stand out</source>
             <translation>これまでに変化したすべてのビットを隠します。その後に変化するビット（例 ボタンを押したとき）が目立ちます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="174" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="175" />
             <source>Clear notch</source>
             <translation>ノッチをクリア</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="178" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="179" />
             <source>Reset</source>
             <translation>リセット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="180" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="181" />
             <source>Forget the statistics and start counting again</source>
             <translation>統計を破棄して再びカウントを開始</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="184" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="185" />
             <source>● Replay</source>
             <translation>● リプレイ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="184" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="185" />
             <source>Replay</source>
             <translation>リプレイ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="188" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="189" />
             <source>Play this identifier's captured frames back over time; scrub to any moment and watch the bits flow</source>
             <translation>この識別子のキャプチャ済みフレームを時系列で再生します。任意の時点にスクラブしてビットの流れを観察できます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="192" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="193" />
             <source>Plot Δt</source>
             <translation>Δt をプロット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="195" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="196" />
             <source>Plot this identifier's inter-frame interval (Δt) over time on the Signals page, to spot gateways, bursts and event-triggered messages</source>
             <translation>この識別子のフレーム間隔 (Δt) を信号ページで時系列にプロットし、ゲートウェイ、バースト、イベント駆動メッセージを見つけます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="205" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="206" />
             <source>Plot bytes</source>
             <translation>バイトをプロット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="208" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="209" />
             <source>Plot every byte of this identifier's payload as a value over time on the Signals page</source>
             <translation>この識別子のペイロードの各バイトを値として信号ページで時系列にプロットします</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="239" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="240" />
             <source>Select an identifier to see its bits</source>
             <translation>識別子を選択するとそのビットが表示されます</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="247" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="248" />
             <source>Bits of %1 (%2)</source>
             <translation>%1 のビット (%2)</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="248" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="249" />
             <source>Bits of %1</source>
             <translation>%1 のビット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="288" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="289" />
             <source>Byte %1</source>
             <translation>バイト %1</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="348" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="349" />
             <source>Bit %1: set in %2 of the frames, changed in %3</source>
             <translation>ビット %1：フレームの %2 でセット、%3 で変化</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="350" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="351" />
             <source>, last %1 s ago</source>
             <translation>、最後は %1 s 前</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="350" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="351" />
             <source>, never changed</source>
             <translation>、変化なし</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="351" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="352" />
             <source> (hidden by the notch)</source>
             <translation>（ノッチにより非表示）</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="360" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="361" />
             <source>Click a bit to start a field, Shift+click another bit to extend it, click a byte label to select the byte. Blue: how often a bit changes; orange: changed just now; outlined orange: changed since the notch.</source>
             <translation>ビットをクリックしてフィールドを開始、Shift+クリックで別のビットまで拡張、バイトラベルをクリックでそのバイトを選択。青：ビットの変化頻度、オレンジ：たった今変化、オレンジの枠線：ノッチ以降に変化。</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="373" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="374" />
             <source>Bit field %1</source>
             <translation>ビットフィールド %1</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="400" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="401" />
             <source>Start bit</source>
             <translation>開始ビット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="402" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="403" />
             <source>Length</source>
             <translation>長さ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="404" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="405" />
             <source>Byte order</source>
             <translation>バイト順</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="406" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="407" />
             <source>Intel (little endian)</source>
             <translation>Intel（リトルエンディアン）</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="406" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="407" />
             <source>Motorola (big endian)</source>
             <translation>Motorola（ビッグエンディアン）</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="413" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="414" />
             <source>Signed</source>
             <translation>符号付き</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="419" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="420" />
             <source>Factor</source>
             <translation>係数</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="421" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="422" />
             <source>Offset</source>
             <translation>オフセット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="423" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="424" />
             <source>Unit</source>
             <translation>単位</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="425" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="426" />
             <source>Name</source>
             <translation>名前</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="426" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="427" />
             <source>Signal_%1</source>
             <translation>Signal_%1</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="435" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="436" />
             <source>only if %1</source>
             <translation>%1 の場合のみ</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="438" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="439" />
             <source>The field is multiplexed: only frames with this multiplexer value carry it. Click to use all frames.</source>
             <translation>このフィールドはマルチプレクスされています：このマルチプレクサ値を持つフレームのみが運びます。クリックですべてのフレームを使用。</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="449" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="450" />
             <source>Value: %1</source>
             <translation>値：%1</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="457" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="458" />
             <source>Plot</source>
             <translation>プロット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="459" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="460" />
             <source>Plot the field on the Signals page, from the first frame in the trace on</source>
             <translation>トレースの最初のフレームから、信号ページにフィールドをプロット</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="469" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="470" />
             <source>Add to database</source>
             <translation>データベースに追加</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="471" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="472" />
             <source>Add the field as a signal in the database editor (and its message if needed)</source>
             <translation>フィールドを信号としてデータベースエディターに追加（必要ならそのメッセージも）</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="488" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="489" />
             <source>Bytes</source>
             <translation>バイト</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="500" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
             <source>Byte</source>
             <translation>バイト</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="500" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
             <source>Value</source>
             <translation>値</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="500" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
             <source>Distinct</source>
             <translation>異なる値</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="500" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
             <source>Min</source>
             <translation>最小</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="500" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
             <source>Max</source>
             <translation>最大</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="502" />
             <source>Entropy</source>
             <translation>エントロピー</translation>
         </message>
         <message>
-            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="501" />
+            <location filename="../../gui/qt/CanExplorer/ReverseView.qml" line="502" />
             <source>Values 00–FF</source>
             <translation>値 00–FF</translation>
         </message>

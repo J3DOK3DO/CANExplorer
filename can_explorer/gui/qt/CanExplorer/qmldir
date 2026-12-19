@@ -97,4 +97,5 @@ SecurityDashboard 1.0 SecurityDashboard.qml
 singleton Theme 1.0 Theme.qml
 FileChooser 1.0 FileChooser.qml
 ColorRulesDialog 1.0 ColorRulesDialog.qml
+LogNotesDialog 1.0 LogNotesDialog.qml
 Gauge 1.0 Gauge.qml
