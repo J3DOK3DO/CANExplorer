@@ -192,6 +192,7 @@ async def test_tools_registered_read_only():
             'bit_activity',
             'extract_field',
             'related_signals',
+            'range_signals',
             'capture_reaction',
             'mark',
             'clear_markers',

@@ -508,6 +508,7 @@ These use the same engine as the [Reverse engineering](reverse-engineering.md) v
 | `bit_activity` | `identifier` | How often each bit is set and flips, and a per-byte summary |
 | `extract_field` | `identifier`, `start`, `length`, `byte_order`, `signed`, `scale`, `offset` | Decode a guessed bit range over time, without a database |
 | `related_signals` | `top`, `min_correlation` | Groups of fields carrying the same signal across the bus |
+| `range_signals` | `identifier`, `min_length`, `max_length`, `sensitivity`, `byte_order`, `signedness`, `all_windows` | Fields whose value moves smoothly through a range (SavvyCAN's Range State) |
 | `capture_reaction` | `baseline_seconds`, `action_seconds` | What changed during one action, compared with the quiet time before it |
 | `mark` / `clear_markers` | `label` | Mark the moments of a repeated action |
 | `reaction_at_markers` | `before`, `after`, `top` | The fields that react at the marks |

@@ -47,6 +47,7 @@ ReverseReferencePanel 1.0 ReverseReferencePanel.qml
 ReverseMarkersPanel 1.0 ReverseMarkersPanel.qml
 ReverseReactionPanel 1.0 ReverseReactionPanel.qml
 ReverseRelatedPanel 1.0 ReverseRelatedPanel.qml
+ReverseRangeStatePanel 1.0 ReverseRangeStatePanel.qml
 ReverseConsolePanel 1.0 ReverseConsolePanel.qml
 ReverseCryptoPanel 1.0 ReverseCryptoPanel.qml
 GatewaySecurityPanel 1.0 GatewaySecurityPanel.qml

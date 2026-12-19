@@ -144,6 +144,13 @@ async def test_analyze(channel, data_dir):
         assert all(field['kind'] != 'constant' for field in result['fields'])
         assert any(f['kind'] == 'constant' for f in svc.analyze('123', include_constant=True)['fields'])
         assert svc.analyze('7FF')['note'] == 'No frames for this identifier'
+        # Range state: the engine speed sine is a smooth value; the checksum and counter are not
+        found = svc.range_signals('123', min_length=8, max_length=16, sensitivity=60)
+        assert found['identifiers'] == 1 and found['signals']
+        assert not any(row['field'] in ('123[0|8@1+]', '123[8|4@1+]') for row in found['signals'])
+        assert svc.range_signals(sensitivity=60)['total'] >= found['total']
+        assert 'error' in svc.range_signals('123', min_length=20, max_length=10)
+        assert 'error' in svc.range_signals('123', byte_order='middle')
         peer.shutdown()
     finally:
         svc.stop()

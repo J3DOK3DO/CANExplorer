@@ -86,8 +86,9 @@ The analysis says *where* the fields are. These steps show *what* they are. Choo
   off the dashboard). Call `correlate`. It returns the best-matching fields with their fitted factor, offset and
   time lag, already in the reference's unit.
 - **No action and no reference.** Call `related_signals` to find the same quantity rebroadcast on several
-  identifiers. A value repeated by a gateway is usually an important one. After that, state plainly that the
-  meaning is unconfirmed.
+  identifiers. A value repeated by a gateway is usually an important one. Call `range_signals` to list the fields
+  whose value moves smoothly through a range (a speed, a distance, a temperature); pass `identifier` to search one
+  message. After that, state plainly that the meaning is unconfirmed.
 
 ## 4. Confirm the layout and scaling
 

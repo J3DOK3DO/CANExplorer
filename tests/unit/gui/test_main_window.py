@@ -164,6 +164,14 @@ async def test_reverse_engineering_page_renders_without_warnings(window, qapp, q
     tools.related.find(0.99, 0.5)
     await finished(tools.related)
     qtbot.wait(100)
+    tabs.setProperty('currentIndex', 10)  # Range state
+    tools.range_state.find(False, 8, 16, 1, 0, 0, 10, True)
+    await finished(tools.range_state)
+    assert tools.range_state.results and tools.range_state.plot(0) == ''
+    tools.range_state.use(0)
+    tools.range_state.find(False, 9, 8, 1, 0, 0, 100, True)  # Invalid lengths: a status, no search
+    assert not tools.range_state.running and 'Lengths' in tools.range_state.status
+    qtbot.wait(100)
     tabs.setProperty('currentIndex', 5)  # Reaction
     qtbot.wait(50)
     tools.reaction.start_baseline()

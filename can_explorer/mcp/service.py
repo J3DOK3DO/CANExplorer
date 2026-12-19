@@ -40,6 +40,7 @@ from can_explorer.core.reverse.reference import (
     read_reference_csv,
     reference_from_signal,
 )
+from can_explorer.core.reverse.range_state import RangeStateOptions, find_range_signals_by_id
 from can_explorer.core.reverse.related import signal_groups
 from can_explorer.core.security.secoc_check import KeyStoreSecOcKeys, SecOcVerifier
 from can_explorer.core.databases.fd_attributes import bitrate_switch_of, is_fd_message
@@ -1218,6 +1219,62 @@ class CanService:
                 for group in groups
             ]
         }
+
+    def range_signals(
+        self,
+        identifier: Any = None,
+        extended: bool = False,
+        min_length: int = 8,
+        max_length: int = 16,
+        sensitivity: int = 100,
+        granularity: int = 1,
+        byte_order: str = 'both',
+        signedness: str = 'both',
+        all_windows: bool = False,
+        top: int = 50,
+    ) -> Dict[str, Any]:
+        """SavvyCAN's Range State: the fields of the recent frames (of one identifier, or all) whose value moves
+        smoothly through a range, trying every start bit and length."""
+        if self.session is None:
+            return {'error': NOT_CONNECTED}
+        orders = {'both': ('little_endian', 'big_endian'), 'little_endian': ('little_endian',)}
+        orders['big_endian'] = ('big_endian',)
+        signs = {'both': (False, True), 'unsigned': (False,), 'signed': (True,)}
+        if byte_order not in orders or signedness not in signs:
+            return {'error': 'byte_order is both, little_endian or big_endian; signedness is both, unsigned or signed'}
+        try:
+            options = RangeStateOptions(
+                min_length=min_length,
+                max_length=max_length,
+                granularity=granularity,
+                byte_orders=orders[byte_order],
+                signedness=signs[signedness],
+                sensitivity=sensitivity,
+                non_overlapping=not all_windows,
+            )
+        except ValueError as e:
+            return {'error': str(e)}
+        if identifier is None:
+            frames = collect_batch(self._recent_batch(None, None, ANALYSIS_FRAMES), skip=is_obd_identifier)
+        else:
+            key = (_parse_id(identifier), bool(extended))
+            frames = collect_batch(self._recent_batch(key[0], key[1], ANALYSIS_FRAMES))
+        found = find_range_signals_by_id(frames, None, options)
+        rows = [
+            {
+                'field': candidate.field.key,
+                'signed': candidate.field.signed,
+                'byte_order': candidate.field.byte_order,
+                'min_raw': candidate.minimum,
+                'max_raw': candidate.maximum,
+                'jumps': candidate.jumps,
+                'roughness': round(candidate.roughness, 5),
+                'frames': candidate.frames,
+            }
+            for key in sorted(found, key=lambda k: (k[1], k[0]))
+            for candidate in found[key]
+        ]
+        return {'identifiers': len(frames), 'signals': rows[: max(1, top)], 'total': len(rows)}
 
     def capture_reaction(self, baseline_seconds: float = 5.0, action_seconds: float = 5.0) -> Dict[str, Any]:
         """Diff the most recent `action_seconds` of traffic against the `baseline_seconds` before it, to find what

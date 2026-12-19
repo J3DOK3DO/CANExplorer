@@ -33,7 +33,7 @@ get_frames returns recent frames decoded into signals; decode_frame and decode_p
 supply. timing shows which identifiers are periodic or event-triggered (series=true for the Δt over time). The
 reverse-engineering tools: analyze_identifier (automatic fields) and bit_activity (raw per-bit behaviour) to see
 what is in a frame; extract_field to decode and test a candidate bit range over time without a database;
-related_signals, correlate, and capture_reaction (single action) or mark + reaction_at_markers (a repeated action)
+related_signals, range_signals, correlate, and capture_reaction (single action) or mark + reaction_at_markers (a repeated action)
 to pin down meaning; promote_to_dbc to write found or hand-specified fields to a DBC. load_database loads a
 DBC/ARXML/KCD/SYM/DBF. FlexRay is read from files: flexray_load_cluster (FIBEX/ARXML), then flexray_read_log,
 flexray_analyze_log and flexray_decode on pcap, BLF or ASC logs. CAN XL frames are read with canxl_read_log
@@ -305,6 +305,39 @@ def build_mcp(service: CanService) -> MCPServer:  # noqa: C901 - a flat list of 
     )
     async def related_signals(top: int = 20, min_correlation: float = 0.99) -> Dict[str, Any]:
         return service.related_signals(top, min_correlation)
+
+    @mcp.tool(
+        name='range_signals',
+        title='Range signals',
+        description='Fields whose value moves smoothly through a range (speeds, distances, temperatures), found by '
+        "trying every start bit and length, as SavvyCAN's Range State: of one identifier or of all. sensitivity "
+        'runs from 10 (lenient) to 250 (strict). Overlapping windows of one value are reported once unless '
+        'all_windows. Passive — reads only.',
+    )
+    async def range_signals(
+        identifier: Optional[str] = None,
+        extended: bool = False,
+        min_length: int = 8,
+        max_length: int = 16,
+        sensitivity: int = 100,
+        granularity: int = 1,
+        byte_order: str = 'both',
+        signedness: str = 'both',
+        all_windows: bool = False,
+        top: int = 50,
+    ) -> Dict[str, Any]:
+        return service.range_signals(
+            identifier,
+            extended,
+            min_length,
+            max_length,
+            sensitivity,
+            granularity,
+            byte_order,
+            signedness,
+            all_windows,
+            top,
+        )
 
     @mcp.tool(
         name='capture_reaction',

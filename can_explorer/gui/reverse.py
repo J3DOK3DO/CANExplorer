@@ -21,6 +21,7 @@ from can_explorer.gui.reverse_tools import (
     RasterController,
     ReactionController,
     ReferenceController,
+    RangeStateController,
     RelatedController,
     SecOcReverseController,
     SecurityDashboardController,
@@ -156,6 +157,7 @@ class ReverseController(QObject):
         self._reference = ReferenceController(self, parent=self)
         self._markers = MarkerController(self, parent=self)
         self._related = RelatedController(self, parent=self)
+        self._range_state = RangeStateController(self, parent=self)
         self._reaction = ReactionController(self, parent=self)
         self._console = ConsoleController(self, parent=self)
         self._raster = RasterController(self, parent=self)
@@ -193,6 +195,11 @@ class ReverseController(QObject):
     @pyqtProperty(QObject, constant=True)
     def related(self):
         return self._related
+
+    @pyqtProperty(QObject, constant=True)
+    def range_state(self):
+        """SavvyCAN's Range State: fields whose value moves smoothly through a range."""
+        return self._range_state
 
     @pyqtProperty(QObject, constant=True)
     def reaction(self):
@@ -322,6 +329,7 @@ class ReverseController(QObject):
         self._reference.clear()
         self._markers.clear()
         self._related.clear()
+        self._range_state.clear()
         self._reaction.clear()
 
     def shutdown(self) -> None:

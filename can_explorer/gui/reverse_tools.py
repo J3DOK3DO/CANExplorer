@@ -15,6 +15,7 @@ from can_explorer.core.reverse.raster import Raster, build_raster
 from can_explorer.core.reverse.markers import Marker, MarkerMatch, find_marker_changes
 from can_explorer.core.reverse.obd import PIDS, ObdPoller, is_obd_identifier
 from can_explorer.core.reverse.reactions import IdReaction, capture_reaction
+from can_explorer.core.reverse.range_state import RangeCandidate, RangeStateOptions, find_range_signals_by_id
 from can_explorer.core.reverse.related import SignalGroup, signal_groups
 from can_explorer.core.reverse.reference import (
     Match,
@@ -663,6 +664,116 @@ class RelatedController(_Tool):
 
     def clear(self) -> None:
         self._groups, self._members = [], []
+        self._status = ''
+        self.changed.emit()
+
+
+class RangeStateController(_Tool):
+    """SavvyCAN's Range State: every field of the chosen lengths, byte orders and signedness whose value moves
+    smoothly through a range (core/reverse/range_state.py), of all identifiers or the selected one."""
+
+    changed = pyqtSignal()
+    running = pyqtProperty(bool, fget=_Tool._get_running, notify=changed)
+    status = pyqtProperty(str, fget=_Tool._get_status, notify=changed)
+
+    BYTE_ORDER_MODES = (('little_endian', 'big_endian'), ('little_endian',), ('big_endian',))
+    SIGN_MODES = ((False, True), (False,), (True,))
+
+    def __init__(self, reverse, parent: Optional[QObject] = None):
+        super().__init__(reverse, parent)
+        self._candidates: List[RangeCandidate] = []
+
+    @pyqtSlot(bool, int, int, int, int, int, int, bool)
+    def find(
+        self,
+        selected_only: bool,
+        min_length: int,
+        max_length: int,
+        granularity: int,
+        byte_order_mode: int,
+        sign_mode: int,
+        sensitivity: int,
+        non_overlapping: bool,
+    ):
+        """byte_order_mode: 0 both, 1 Intel, 2 Motorola; sign_mode: 0 both, 1 unsigned, 2 signed."""
+        if self._running:
+            return
+        try:
+            options = RangeStateOptions(
+                min_length=min_length,
+                max_length=max_length,
+                granularity=granularity,
+                byte_orders=self.BYTE_ORDER_MODES[byte_order_mode],
+                signedness=self.SIGN_MODES[sign_mode],
+                sensitivity=sensitivity,
+                non_overlapping=non_overlapping,
+            )
+        except (ValueError, IndexError) as e:
+            self._status = str(e)
+            self.changed.emit()
+            return
+        self._start(self._find(selected_only, options))
+
+    async def _find(self, selected_only: bool, options: RangeStateOptions) -> None:
+        self._status = 'Reading the trace…'
+        self._candidates = []
+        self.changed.emit()
+        messages = await self.reverse.snapshot()
+        selected = self.reverse.selected
+        if selected_only and selected:
+            key = (int(selected, 16), len(selected) > 3)
+            messages = [msg for msg in messages if (msg.arbitration_id, msg.is_extended_id) == key]
+        frames = await asyncio.to_thread(collect, messages)
+        frames = {key: item for key, item in frames.items() if not is_obd_identifier(key)}
+        self._status = f'Searching {len(frames)} identifier(s) for range signals…'
+        self.changed.emit()
+        started = time.perf_counter()
+        found = await asyncio.to_thread(find_range_signals_by_id, frames, None, options)
+        self._candidates = [candidate for key in sorted(found, key=lambda k: (k[1], k[0])) for candidate in found[key]]
+        if self._candidates:
+            self._status = (
+                f'{len(self._candidates)} range signal(s) in {len(found)} of {len(frames)} identifier(s) '
+                f'({time.perf_counter() - started:.1f} s)'
+            )
+        else:
+            self._status = 'No field moves smoothly through a range; try a lower sensitivity or other lengths'
+
+    @pyqtProperty('QVariantList', notify=changed)
+    def results(self) -> List[Dict[str, Any]]:
+        return [
+            {
+                'index': index,
+                'id': candidate.field.id_text,
+                'key': candidate.field.key,
+                'order': 'Intel' if candidate.field.byte_order == 'little_endian' else 'Motorola',
+                'sign': 'signed' if candidate.field.signed else 'unsigned',
+                'range': f'{candidate.minimum} … {candidate.maximum}',
+                'jumps': candidate.jumps,
+                'smoothness': f'{candidate.roughness:.4f}',
+                'frames': candidate.frames,
+            }
+            for index, candidate in enumerate(self._candidates)
+        ]
+
+    def _candidate(self, index: int) -> Optional[RangeCandidate]:
+        return self._candidates[index] if 0 <= index < len(self._candidates) else None
+
+    @pyqtSlot(int)
+    def use(self, index: int):
+        candidate = self._candidate(index)
+        if candidate is not None:
+            self.reverse.use_field(candidate.field, '', _signal_name('Range', candidate.field), None, None)
+
+    @pyqtSlot(int, result=str)
+    def plot(self, index: int) -> str:
+        candidate = self._candidate(index)
+        if candidate is None:
+            return 'Nothing to plot'
+        self.reverse.connection.track_field(candidate.field, '', None, None)
+        return ''
+
+    def clear(self) -> None:
+        self._candidates = []
         self._status = ''
         self.changed.emit()
 
