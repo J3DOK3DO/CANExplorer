@@ -8,6 +8,10 @@ development stages are listed by date and commit, newest first.
 
 ## [Unreleased]
 
+## [1.15.0-rc2] – 2026-12-27
+
+Pre-release adding the vehicle diagnostic profiles on top of 1.15.0-rc1 (fork build).
+
 ### Added
 
 - **Vehicle diagnostic profiles** (`core/diagnostics/vehicle_profile.py`): a JSON profile names a vehicle's ECUs
@@ -2318,7 +2322,8 @@ Called "Milestone 0.1.0" in the commit message and the README roadmap.
 - Qt Widgets user interface: main window, new connection dialog, about dialog and a raw CAN frame table.
 - Pipenv based project setup, VS Code development container, Dockerfile and a CI workflow skeleton.
 
-[Unreleased]: https://github.com/J3DOK3DO/CANExplorer/compare/v1.15.0-rc1...HEAD
+[Unreleased]: https://github.com/J3DOK3DO/CANExplorer/compare/v1.15.0-rc2...HEAD
+[1.15.0-rc2]: https://github.com/J3DOK3DO/CANExplorer/compare/v1.15.0-rc1...v1.15.0-rc2
 [1.15.0-rc1]: https://github.com/J3DOK3DO/CANExplorer/compare/v1.14.0...v1.15.0-rc1
 [1.14.0]: https://github.com/AKJ7/CANExplorer/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/AKJ7/CANExplorer/compare/v1.12.0...v1.13.0
