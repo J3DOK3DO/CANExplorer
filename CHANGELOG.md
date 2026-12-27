@@ -8,6 +8,17 @@ development stages are listed by date and commit, newest first.
 
 ## [Unreleased]
 
+### Added
+
+- **Vehicle diagnostic profiles** (`core/diagnostics/vehicle_profile.py`): a JSON profile names a vehicle's ECUs
+  and their ISO-TP addresses, plus the data identifiers, DTC descriptions, routines and sessions specific to it,
+  overlaid on the generic ISO 14229 tables. `set_active_profile` makes `uds.did_name`, the new `uds.dtc_description`
+  and `Dtc.description` consult it, so every view and decoder picks it up; `isotp_client_for` / `uds_client_for`
+  address a profile ECU. A profile only labels what is observed and tells a scan which addresses to try — it changes
+  no vehicle state. A starter **Honda Accord 11th-gen** profile ships with public, standards-based data only
+  (legislated OBD addresses, ISO 14229 identifiers, generic SAE J2012 DTC text); manufacturer-specific entries are
+  left to be grown from the user's own captures.
+
 ## [1.15.0-rc1] – 2026-12-19
 
 Pre-release of the SavvyCAN features (fork build).

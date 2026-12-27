@@ -430,6 +430,11 @@ class Dtc:
     def status_flags(self) -> List[str]:
         return [name for bit, name in enumerate(DTC_STATUS_BITS) if self.status & (1 << bit)]
 
+    @property
+    def description(self) -> str:
+        """The active vehicle profile's fault text for this DTC, or '' when none is known."""
+        return dtc_description(self.code)
+
 
 def format_did_value(did: int, data: bytes) -> str:
     """Readable form of a data identifier value: session names, ASCII strings, otherwise hex."""
@@ -441,8 +446,38 @@ def format_did_value(did: int, data: bytes) -> str:
     return format_hex(data)
 
 
+# Optional overlays set by core/diagnostics/vehicle_profile.py: a vehicle profile resolves names and DTC text that
+# the generic ISO 14229 tables below do not know. Both default to None, so without an active profile nothing changes.
+_DID_RESOLVER: Optional[Callable[[int], Optional[str]]] = None
+_DTC_DESCRIBER: Optional[Callable[[int], Optional[str]]] = None
+
+
+def set_did_resolver(resolver: Optional[Callable[[int], Optional[str]]]) -> None:
+    global _DID_RESOLVER
+    _DID_RESOLVER = resolver
+
+
+def set_dtc_describer(describer: Optional[Callable[[int], Optional[str]]]) -> None:
+    global _DTC_DESCRIBER
+    _DTC_DESCRIBER = describer
+
+
 def did_name(did: int) -> str:
+    if _DID_RESOLVER is not None:
+        name = _DID_RESOLVER(did)
+        if name:
+            return name
     return DATA_IDENTIFIERS.get(did, f'DID 0x{did:04X}')
+
+
+def dtc_description(code: int) -> str:
+    """The active vehicle profile's text for a 24-bit DTC, or '' when none is known. The code notation itself
+    (format_dtc) is always available; this adds the human-readable fault text a profile carries."""
+    if _DTC_DESCRIBER is not None:
+        text = _DTC_DESCRIBER(code)
+        if text:
+            return text
+    return ''
 
 
 def _policy_refusal(payload: bytes) -> str:

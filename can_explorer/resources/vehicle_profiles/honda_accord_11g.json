@@ -1,0 +1,71 @@
+{
+  "name": "Honda Accord 11th generation (2023-2026)",
+  "make": "Honda",
+  "model": "Accord",
+  "generation": "11G",
+  "years": "2023-2026",
+  "description": "Clean-room starter profile for the 11th-generation Honda Accord (incl. hybrid). It carries only PUBLIC, standards-based data: the ISO 15765-4 legislated OBD diagnostic addresses, standard ISO 14229 data identifiers, and generic SAE J2012 DTC descriptions. Honda-specific ECU addresses, data identifiers, routines and DTC meanings are intentionally left to be populated from your OWN captures (uds_find_ecus discovery and decoded sessions). Nothing here is Honda proprietary data.",
+  "source": "ISO 15765-4 (OBD-II CAN addressing), ISO 14229-1 Annex C (data identifiers), SAE J2012 (generic DTC definitions). ECU-to-address assignments beyond the legislated OBD modules must be confirmed by scanning the actual vehicle.",
+  "buses": [
+    {"name": "F-CAN", "speed": "500k", "notes": "Powertrain CAN (standard). Carries the legislated OBD-II diagnostics reachable at the DLC."},
+    {"name": "B-CAN", "speed": "unknown", "notes": "Body CAN. Speed and gatewaying to the DLC to be confirmed by observation."},
+    {"name": "ADAS-CAN(FD)", "speed": "unknown", "notes": "Sensing/ADAS segment (radar, camera). CAN-FD on this platform; reach and addressing to be confirmed by capture."}
+  ],
+  "ecus": {
+    "ECM": {
+      "request": "0x7E0", "response": "0x7E8", "extended": false, "functional": "0x7DF", "bus": "F-CAN",
+      "notes": "Engine / hybrid powertrain control. 0x7E0/0x7E8 is the standard first OBD-II powertrain address and is near-universal; confirm on your car."
+    },
+    "TCM": {
+      "request": "0x7E1", "response": "0x7E9", "extended": false, "functional": "0x7DF", "bus": "F-CAN",
+      "notes": "Transmission / eCVT control, standard second OBD-II powertrain address. CONFIRM BY SCAN — assignment varies."
+    },
+    "OBD_ECU_3": {
+      "request": "0x7E2", "response": "0x7EA", "extended": false, "functional": "0x7DF", "bus": "F-CAN",
+      "notes": "Third legislated OBD powertrain address. Module identity unknown until scanned."
+    },
+    "ECU_29BIT_EXAMPLE": {
+      "request": "0x18DA10F1", "response": "0x18DAF110", "extended": true, "functional": "0x18DB33F1", "bus": "F-CAN",
+      "notes": "EXAMPLE of 29-bit normal-fixed addressing (ISO 15765-2): tester 0xF1, ECU address 0x10. Replace 0x10 with real addresses found via uds_find_ecus; do not assume this address exists."
+    }
+  },
+  "data_identifiers": {
+    "0xF190": "VIN",
+    "0xF18C": "ECU serial number",
+    "0xF191": "ECU hardware number",
+    "0xF195": "Supplier ECU software version"
+  },
+  "dtc_descriptions": {
+    "P0100": "Mass or Volume Air Flow Circuit (generic SAE J2012)",
+    "P0101": "Mass or Volume Air Flow Circuit Range/Performance (generic)",
+    "P0115": "Engine Coolant Temperature Circuit (generic)",
+    "P0128": "Coolant Thermostat (Below Regulating Temperature) (generic)",
+    "P0135": "O2 Sensor Heater Circuit, Bank 1 Sensor 1 (generic)",
+    "P0171": "System Too Lean, Bank 1 (generic)",
+    "P0172": "System Too Rich, Bank 1 (generic)",
+    "P0300": "Random/Multiple Cylinder Misfire Detected (generic)",
+    "P0301": "Cylinder 1 Misfire Detected (generic)",
+    "P0302": "Cylinder 2 Misfire Detected (generic)",
+    "P0303": "Cylinder 3 Misfire Detected (generic)",
+    "P0304": "Cylinder 4 Misfire Detected (generic)",
+    "P0420": "Catalyst System Efficiency Below Threshold, Bank 1 (generic)",
+    "P0455": "Evaporative Emission System Leak Detected (large leak) (generic)",
+    "P0500": "Vehicle Speed Sensor A (generic)",
+    "P0562": "System Voltage Low (generic)",
+    "P0563": "System Voltage High (generic)",
+    "P0700": "Transmission Control System (MIL Request) (generic)",
+    "P0A09": "DC/DC Converter Status Circuit (generic hybrid, SAE J2012)",
+    "P0A1F": "Battery Energy Control Module (generic hybrid)",
+    "P0A7F": "Hybrid Battery Pack Deterioration (generic hybrid)",
+    "P0A80": "Replace Hybrid Battery Pack (generic hybrid)",
+    "P0AA6": "Hybrid Battery Voltage System Isolation Fault (generic hybrid)",
+    "U0100": "Lost Communication With ECM/PCM A (generic network)",
+    "U0101": "Lost Communication With TCM (generic network)",
+    "U0121": "Lost Communication With ABS Control Module (generic network)",
+    "U0140": "Lost Communication With Body Control Module (generic network)",
+    "U0155": "Lost Communication With Instrument Panel Cluster (generic network)"
+  },
+  "routines": {},
+  "sessions": {},
+  "_notes": "Honda-specific tables (routines, sessions, manufacturer DTCs P1xxx, and real ECU addresses for body/ADAS/radar modules) are deliberately empty. Populate them from your own uds_find_ecus scans and decoded HDS/hondascan sessions on your own vehicle. Manufacturer-specific DTC meanings (P1xxx, B/C/U 1xxx) are NOT generic and must be confirmed — do not copy them from Honda service data into a shared profile."
+}
