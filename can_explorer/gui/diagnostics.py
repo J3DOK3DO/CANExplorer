@@ -20,9 +20,11 @@ from can_explorer.core.diagnostics.uds import (
     describe_request,
     describe_response,
     did_name,
+    dtc_description,
     format_did_value,
     load_key_source,
 )
+from can_explorer.core.diagnostics import vehicle_profile
 from can_explorer.core.security import audit, keystore
 from can_explorer.core.diagnostics import uds_auth, uds_dtc, uds_functional, uds_periodic, uds_secured
 from can_explorer.core.diagnostics.uds_shared import SharedIsoTp
@@ -87,6 +89,10 @@ class DiagnosticsController(QObject):
         self._key_file = ''
         self._authenticated = False
         self._description: Optional[DiagnosticDescription] = None
+        # The active vehicle profile (core/diagnostics/vehicle_profile): names this vehicle's ECUs, DIDs and DTCs,
+        # overlaid on the generic ISO 14229 tables. None keeps the generic behaviour.
+        self._profile: Optional[vehicle_profile.VehicleProfile] = None
+        self._profile_name = ''
         # The DID choices as a model: a QML map over known_dids re-read the whole list per element, on every change
         self._did_list = RowsModel(('did', 'name', 'text'), parent=self)
         self._update_did_list()
@@ -170,6 +176,9 @@ class DiagnosticsController(QObject):
     def known_dids(self) -> List[Dict[str, str]]:
         """The ECU's identifiers from the loaded description first, then the standardised ones."""
         dids = dict(self._description.identifiers()) if self._description is not None else {}
+        if self._profile is not None:
+            for did, name in self._profile.data_identifiers.items():
+                dids.setdefault(did, name)
         for did, name in DATA_IDENTIFIERS.items():
             dids.setdefault(did, name)
         return [{'did': f'{did:04X}', 'name': name} for did, name in dids.items()]
@@ -193,6 +202,76 @@ class DiagnosticsController(QObject):
     def _describe_did(self, did: int, data: bytes) -> str:
         decoded = self._description.describe(did, data) if self._description is not None else None
         return decoded or f'{did_name(did)} = {format_did_value(did, data)}'
+
+    # Vehicle profiles (core/diagnostics/vehicle_profile)
+
+    @pyqtProperty('QVariantList', constant=True)
+    def profiles(self) -> List[Dict[str, str]]:
+        """The selectable profiles for the picker: a generic entry first, then each built-in by its name."""
+        entries = [{'id': '', 'label': 'None (generic ISO 14229)'}]
+        for name in vehicle_profile.available_profiles():
+            try:
+                label = vehicle_profile.load_builtin(name).name or name
+            except vehicle_profile.ProfileError:
+                label = name
+            entries.append({'id': name, 'label': label})
+        return entries
+
+    @pyqtProperty(str, notify=changed)
+    def profile(self) -> str:
+        """The id (file stem) of the active profile, or '' for generic."""
+        return self._profile_name
+
+    @pyqtProperty('QVariantList', notify=changed)
+    def profile_ecus(self) -> List[Dict[str, Any]]:
+        """The active profile's ECUs, for the 'apply ECU addressing' box; empty when generic."""
+        if self._profile is None:
+            return []
+        rows = []
+        for name, ecu in self._profile.ecus.items():
+            width = 8 if ecu.extended else 3
+            rows.append(
+                {
+                    'name': name,
+                    'request': f'{ecu.request:0{width}X}',
+                    'response': f'{ecu.response:0{width}X}',
+                    'extended': ecu.extended,
+                    'bus': ecu.bus,
+                    'notes': ecu.notes,
+                    'text': f'{name} — request 0x{ecu.request:0{width}X}, response 0x{ecu.response:0{width}X}',
+                }
+            )
+        return rows
+
+    @pyqtSlot(str, result=str)
+    def set_profile(self, name: str) -> str:
+        """Activate a built-in vehicle profile (overlaying its DID/DTC/ECU knowledge on the generic tables), or ''
+        for generic. Returns an error or ''. The overlay is global, so decoders and other views follow it too."""
+        if not name:
+            self._profile, self._profile_name = None, ''
+            vehicle_profile.set_active_profile(None)
+        else:
+            try:
+                profile = vehicle_profile.load_builtin(name)
+            except vehicle_profile.ProfileError as e:
+                return str(e)
+            self._profile, self._profile_name = profile, name
+            vehicle_profile.set_active_profile(profile)
+        self._update_did_list()
+        self.changed.emit()
+        return ''
+
+    @pyqtSlot(str, result=str)
+    def apply_profile_ecu(self, name: str) -> str:
+        """Set the addressing to a profile ECU's request/response identifiers. Returns an error or ''."""
+        if self._profile is None:
+            return 'No vehicle profile is active'
+        ecu = self._profile.ecu(name)
+        if ecu is None:
+            return f'No ECU {name!r} in the profile'
+        if self.is_lin:
+            return 'The active connection is LIN; profile ECUs use ISO-TP addressing'
+        return self.set_addressing(f'{ecu.request:X}', f'{ecu.response:X}', ecu.extended, '')
 
     @pyqtSlot(QUrl, result=str)
     def load_description(self, url: QUrl) -> str:
@@ -785,6 +864,7 @@ class DiagnosticsController(QObject):
         return {
             'code': dtc.text,
             'value': f'{dtc.code:06X}',
+            'description': dtc_description(dtc.code),
             'status': f'0x{dtc.status:02X}' if dtc.status is not None else '',
             'flags': ', '.join(dtc.status_flags),
             'extra': ', '.join(extra),

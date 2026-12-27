@@ -45,6 +45,25 @@ at a vehicle's OBD port, over USB, Bluetooth or WiFi.
 Workshop interfaces with a J2534 driver work as
 [J2534 connections](../reference/interfaces.md#j2534-pass-thru-devices) (interface *J2534Bus*).
 
+## Vehicle profiles
+
+A **vehicle profile** names a vehicle's ECUs and their diagnostic addresses, plus the data identifiers, DTCs,
+routines and sessions specific to it, overlaid on the generic ISO 14229 tables. Pick one from **Vehicle profile**
+in the Target ECU section:
+
+- Its ECUs appear in a box below; choose one and press **Use** to set the Request/Response IDs to that ECU's
+  addresses.
+- Its data-identifier names show in the DID list and in decoded responses, and its DTC descriptions appear under
+  each code in [Trouble codes](#trouble-codes). The [UDS discovery](uds-discovery.md) tool, which runs over this
+  view's addressing, labels its results the same way.
+
+A profile only labels what is observed and seeds the addressing — it changes nothing on the vehicle. The overlay is
+global, so the trace decoders and other views follow the selected profile too. Profiles are JSON under
+`can_explorer/resources/vehicle_profiles/`; a **Honda Accord 11th-gen** starter ships with public, standards-based
+data only (legislated OBD addresses, ISO 14229 identifiers, generic SAE J2012 DTC text), meant to be grown from
+your own captures. A loaded [diagnostic description](#diagnostic-descriptions-cdd-odxpdx) still takes precedence
+over the profile for naming and decoding DIDs.
+
 ## Services
 
 | Section | Service |

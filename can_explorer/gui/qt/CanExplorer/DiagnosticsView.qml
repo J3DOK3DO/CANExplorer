@@ -187,6 +187,45 @@ ColumnLayout {
                 Section {
                     title: qsTr("Target ECU")
 
+                    FieldLabel { text: qsTr("Vehicle profile") }
+                    ComboBox {
+                        id: profileCombo
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: Infinity
+                        textRole: "label"
+                        valueRole: "id"
+                        model: root.diagnostics.profiles
+                        Component.onCompleted: currentIndex = indexOfValue(root.diagnostics.profile)
+                        onActivated: root.report(root.diagnostics.set_profile(currentValue))
+                        ToolTip.visible: hovered
+                        ToolTip.text: qsTr("Overlay a vehicle's ECU, data-identifier and DTC names on the generic ISO 14229 tables. Labels only — it changes nothing on the vehicle.")
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        visible: root.addressing === "can" && root.diagnostics.profile_ecus.length > 0
+                        ComboBox {
+                            id: ecuCombo
+                            Layout.fillWidth: true
+                            textRole: "text"
+                            model: root.diagnostics.profile_ecus
+                        }
+                        Button {
+                            text: qsTr("Use")
+                            ToolTip.visible: hovered
+                            ToolTip.text: qsTr("Set the request and response identifiers to this ECU's addresses")
+                            onClicked: {
+                                var ecu = root.diagnostics.profile_ecus[ecuCombo.currentIndex]
+                                if (ecu) {
+                                    requestIdField.text = ecu.request
+                                    responseIdField.text = ecu.response
+                                    extendedBox.checked = ecu.extended
+                                    root.applyAddressing()
+                                }
+                            }
+                        }
+                    }
+
                     GridLayout {
                         visible: root.addressing === "can"
                         columns: 2
@@ -1145,6 +1184,14 @@ ColumnLayout {
                                         ToolTip.text: qsTr("Read the snapshot (freeze frame) and extended data records of this DTC (0x19 0x04, 0x06)")
                                         onClicked: root.report(root.diagnostics.read_dtc_details(dtcRow.modelData.value))
                                     }
+                                }
+                                Label {
+                                    visible: text.length > 0
+                                    text: dtcRow.modelData.description
+                                    color: Theme.text
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                    Layout.maximumWidth: Infinity
                                 }
                                 Label {
                                     visible: text.length > 0

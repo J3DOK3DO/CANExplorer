@@ -14,10 +14,13 @@ development stages are listed by date and commit, newest first.
   and their ISO-TP addresses, plus the data identifiers, DTC descriptions, routines and sessions specific to it,
   overlaid on the generic ISO 14229 tables. `set_active_profile` makes `uds.did_name`, the new `uds.dtc_description`
   and `Dtc.description` consult it, so every view and decoder picks it up; `isotp_client_for` / `uds_client_for`
-  address a profile ECU. A profile only labels what is observed and tells a scan which addresses to try — it changes
-  no vehicle state. A starter **Honda Accord 11th-gen** profile ships with public, standards-based data only
-  (legislated OBD addresses, ISO 14229 identifiers, generic SAE J2012 DTC text); manufacturer-specific entries are
-  left to be grown from the user's own captures.
+  address a profile ECU. The Diagnostics view has a **Vehicle profile** picker in the Target ECU section: it lists
+  the profile's ECUs (pick one and press **Use** to set the request/response identifiers), names its data
+  identifiers in the DID list and responses, and shows its DTC descriptions under each trouble code; the UDS
+  discovery tool, which runs over the same addressing, labels its results the same way. A profile only labels what
+  is observed and seeds the addressing — it changes no vehicle state. A starter **Honda Accord 11th-gen** profile
+  ships with public, standards-based data only (legislated OBD addresses, ISO 14229 identifiers, generic SAE J2012
+  DTC text); manufacturer-specific entries are left to be grown from the user's own captures.
 
 ## [1.15.0-rc1] – 2026-12-19
 
